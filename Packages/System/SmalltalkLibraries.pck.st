@@ -1,6 +1,6 @@
-'From Cuis7.9 [latest update: #8311] on 3 November 2026 at 5:34:01 pm'!
+'From Cuis7.9 [latest update: #8425] on 4 December 2026 at 11:28:50 am'!
 'Description '!
-!provides: 'SmalltalkLibraries' '1.0.0'!
+!provides: 'SmalltalkLibraries' '1.7.0'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Code Model'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Dynamic Libraries'!
 SystemOrganization addCategory: #SmalltalkLibraries!
@@ -48,7 +48,7 @@ LiteralVariableSpec class
 
 !classDefinition: #MethodSpec category: #'SmalltalkLibraries-Code Model'!
 CodeElementSpec subclass: #MethodSpec
-	instanceVariableNames: 'classSpec isClassSide selector headerSignFlag header literals pragmas bytecodes'
+	instanceVariableNames: 'classSpec isClassSide selector headerSignFlag header literals pragmaSpecs properties bytecodes sourcePos'
 	classVariableNames: ''
 	poolDictionaries: ''
 	category: 'SmalltalkLibraries-Code Model'!
@@ -58,8 +58,8 @@ MethodSpec class
 
 !classDefinition: #SmalltalkLibrary category: #'SmalltalkLibraries-Dynamic Libraries'!
 Object subclass: #SmalltalkLibrary
-	instanceVariableNames: 'classSpecs methodSpecs'
-	classVariableNames: ''
+	instanceVariableNames: 'classSpecs methodSpecs sourceCodeBytes'
+	classVariableNames: 'InstalledLibraries'
 	poolDictionaries: ''
 	category: 'SmalltalkLibraries-Dynamic Libraries'!
 !classDefinition: 'SmalltalkLibrary class' category: #'SmalltalkLibraries-Dynamic Libraries'!
@@ -67,15 +67,15 @@ SmalltalkLibrary class
 	instanceVariableNames: ''!
 
 
-!BasicFileServices commentStamp: '<historical>' prior: 0!
+!BasicFileServices commentStamp: '<historical>'!
 This class is only meant to be used by for loading SmalltalkLibraries. Main reaso is that MinimalImages, don't have the full System-File System and System-Files categories.
 
  This class can't replace any kind of Stream, and can only deal with the whole contents of files at once.!
 
-!CodeElementSpec commentStamp: '<historical>' prior: 0!
+!CodeElementSpec commentStamp: '<historical>'!
 CodeElementSpec is an abstract class that groups classes that represent Smalltalk code. See subclasses for details.!
 
-!ClassSpec commentStamp: '<historical>' prior: 0!
+!ClassSpec commentStamp: '<historical>'!
 A ClassSpec describes a class definition. It includes enough detail for a real class to be created from it. But it is not a class:
 - It can not create instances. You need a real class for that.
 - It is not a global. It is not in the Smalltalk dictionary. It can not name clash.
@@ -85,36 +85,54 @@ A ClassSpec describes a class definition. It includes enough detail for a real c
 
 Note: Does not include any MethodSpec.!
 
-!LiteralVariableSpec commentStamp: '<historical>' prior: 0!
+!LiteralVariableSpec commentStamp: '<historical>'!
 A LiteralVariableSpec represent a Class variable, SharedPool variable or Global variable.
 It is stored in MethodSpec literals, instead of the original Association or ReadOnlyVariableBinding, that could refer to any Global or other object we'd rather not refer to from ClassSpec / MethodSpec.!
 
-!MethodSpec commentStamp: '<historical>' prior: 0!
+!MethodSpec commentStamp: '<historical>'!
 A MethodSpec describes a CompiledMethod. It includes enough detail for a real CompiledMethod to be created from it. But it is not a CompiledMethod:
 - It can't be run. Can't be added to a class.
 - There can be several MethodSpecs for different versions of a method in memory.
 - It is a regular object. Doesn't include any detail specific to Cuis ObjectMemory or VM (Spur). Doesn't refer to globals.
 - It is easy to serialize and deserialize. Nothing special to take care of.!
 
-!SmalltalkLibrary commentStamp: '<historical>' prior: 0!
+!SmalltalkLibrary commentStamp: '<historical>'!
 A SmalltalkLibrary defines a set of classes and methods that can be loaded into a running Cuis image. Its parts, instances of ClassSpec and MethodSpec are not actual Classes and CompiledMethods, but regular objects. Actual Classes and CompiledMethods are created from them at load time.!
 
-!BasicFileServices class methodsFor: 'services' stamp: 'jmv 14/Sep/2023, 1:47:07 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel08BasicFileServices}!
-binaryContentsOf: fileName
+!BasicFileServices class methodsFor: 'services' stamp: 'jmv 1/Dec/2026, 8:49:32 pm (UTC)'!
+binaryContents: aByteArrayOrString in: pathName
+	"
+	Write a aByteArrayOrString as the complete contents of a file. Overwrite any existing contents.
+		If a String, write ASCII / UTF-8. If a ByteArray, write as-is.
+	pathName can be a fully qualified path or a file name in BasicFileServices primWorkingDirectory.
+	BasicFileServices binaryContents: 'y, como podemos' in: 'comoVamos.txt'
+	BasicFileServices binaryContents: #[1 2 3 4] in: 'comoVamos.txt'
+	BasicFileServices binaryContents: 'bueno... ¿querés agüita, ñandú?' in: '/Users/juanvuletich/Cuis-Smalltalk/Cuis-Smalltalk-Dev/comoVamos.txt'
+	BasicFileServices binaryContents: #[1 2 3 4] in: '/Users/juanvuletich/Cuis-Smalltalk/Cuis-Smalltalk-Dev/comoVamos.txt'
+	"
+	| fileID bytes |
+	fileID := self primOpen: pathName asUtf8Bytes writable: true.
+	self primTruncate: fileID to: 0.
+	bytes := (aByteArrayOrString is: #ByteArray) ifTrue: [aByteArrayOrString] ifFalse: [aByteArrayOrString asUtf8Bytes].
+	self primWrite: fileID from: bytes startingAt: 1 count: bytes size.
+	self primClose: fileID.! !
+
+!BasicFileServices class methodsFor: 'services' stamp: 'jmv 1/Dec/2026, 8:27:23 pm (UTC)'!
+binaryContentsIn: pathName
 	"
 	Answer a ByteArray with the complete contents of a file.
-	Name must be ASCII. It is just a file name. No path.
-	BasicFileServices binaryContentsOf: 'comoVamos.txt'
+	pathName can be a fully qualified path or a file name in BasicFileServices primWorkingDirectory.
+	BasicFileServices binaryContentsIn: 'comoVamos.txt'
+	BasicFileServices binaryContentsIn: '/Users/juanvuletich/Cuis-Smalltalk/Cuis-Smalltalk-Dev/DCO'
 	"
 	| fileID size bytes count |
-	fileID := self primOpen: fileName writable: false.
+	fileID := self primOpen: pathName asUtf8Bytes writable: false.
 	size := self primSize: fileID.
 	bytes := ByteArray new: size.
 	count := self primRead: fileID into: bytes startingAt: 1 count: size.
 	count ifNil: [
 		"Alternatively, answer nil."
-		^ self error: 'Could not read file: ', fileName ].
+		^ self error: 'Could not read file: ', pathName ].
 	count < size ifTrue: [ bytes := bytes copyFrom: 1 to: count ].
 	self primClose: fileID.
 	^bytes! !
@@ -125,12 +143,14 @@ primClose: id
 	<primitive: 'primitiveFileClose' module: 'FilePlugin'>
 	^nil! !
 
-!BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 4/Sep/2023, 11:29:25 am (UTC)'!
+!BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 1/Dec/2026, 8:19:15 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel08BasicFileServices}!
-primOpen: fileNameAsUtf8Bytes writable: writableFlag
+primOpen: pathNameAsUtf8Bytes writable: writableFlag
+	"First argument is usually a fully qualified path.
+	But a simple name is also acceptable, and taken to belong in BasicFileServices primWorkingDirectory"
+
 	<primitive: 'primitiveFileOpen' module: 'FilePlugin'>
-	^ nil
-! !
+	^ nil! !
 
 !BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 4/Sep/2023, 11:29:19 am (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel08BasicFileServices}!
@@ -145,10 +165,25 @@ primSize: id
 	^0
 ! !
 
+!BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 1/Dec/2026, 8:47:35 pm (UTC)'!
+primTruncate: id to: anInteger
+	"Truncate this file to the given position."
+
+	<primitive: 'primitiveFileTruncate' module: 'FilePlugin'>
+	^nil
+! !
+
 !BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 4/Sep/2023, 11:29:31 am (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel08BasicFileServices}!
 primWorkingDirectory
 	<primitive: 'primitiveGetWorkingDirectory' module: 'FilePlugin' error: ec>
+	^nil! !
+
+!BasicFileServices class methodsFor: 'primitives' stamp: 'jmv 1/Dec/2026, 8:42:27 pm (UTC)'!
+primWrite: id from: stringOrByteArray startingAt: startIndex count: count
+	"Write count bytes onto this file from the given string or byte array starting at the given index. Answer the number of bytes written."
+
+	<primitive: 'primitiveFileWrite' module: 'FilePlugin'>
 	^nil! !
 
 !CodeElementSpec methodsFor: 'testing' stamp: 'jmv 16/May/2023, 5:51:44 pm (UTC)'!
@@ -656,11 +691,6 @@ noPrimitive
 	
 	header := header bitAt: 17 put: 0.! !
 
-!MethodSpec methodsFor: 'accessing' stamp: 'jmv 31/Aug/2023, 6:18:27 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-pragmaSpecs
-	^pragmas ifNil: [ #() ]! !
-
 !MethodSpec methodsFor: 'accessing' stamp: 'fz 22/Jun/2023, 1:23:04 am (UTC)'!
 selector
 	^selector! !
@@ -668,6 +698,10 @@ selector
 !MethodSpec methodsFor: 'accessing' stamp: 'jmv 1/Aug/2023, 7:32:08 pm (UTC)'!
 selector: aSymbol
 	selector := aSymbol.! !
+
+!MethodSpec methodsFor: 'accessing' stamp: 'jmv 26/Nov/2026, 5:38:37 pm (UTC)'!
+sourcePos: aNumber
+	sourcePos := aNumber! !
 
 !MethodSpec methodsFor: 'accessing' stamp: 'jmv 2/Jun/2023, 7:00:26 pm (UTC)'!
 spurNumLiterals
@@ -699,8 +733,8 @@ at: index put: value
 	"Compatibility with CompiledMethod"
 	^bytecodes at: index put: value! !
 
-!MethodSpec methodsFor: 'private' stamp: 'jmv 17/Sep/2025, 12:26:54 pm (UTC)'!
-classSpec: aClassSpec isClassSide: aBoolean selector: aSymbol headerSignFlag: anotherBoolean header: aNumber literals: arrayOfLiterals pragmas: arrayOfPragmas bytecodes: aByteArray
+!MethodSpec methodsFor: 'private' stamp: 'jmv 25/Nov/2026, 5:56:26 pm (UTC)'!
+classSpec: aClassSpec isClassSide: aBoolean selector: aSymbol headerSignFlag: anotherBoolean header: aNumber literals: arrayOfLiterals pragmasSpecs: arrayOfPragmaSpecss properties: arrayOfAssociations bytecodes: aByteArray
 
 	classSpec := aClassSpec.
 	isClassSide := aBoolean.
@@ -708,7 +742,8 @@ classSpec: aClassSpec isClassSide: aBoolean selector: aSymbol headerSignFlag: an
 	headerSignFlag := anotherBoolean.
 	header := aNumber.
 	literals := arrayOfLiterals.
-	pragmas := arrayOfPragmas.
+	pragmaSpecs := arrayOfPragmaSpecss.
+	properties := arrayOfAssociations.
 	bytecodes := aByteArray.! !
 
 !MethodSpec methodsFor: 'printing' stamp: 'jmv 17/Jul/2023, 4:53:02 pm (UTC)'!
@@ -759,26 +794,32 @@ returnField
 		ifTrue: [self error: 'only meaningful for quick-return']
 		ifFalse: [^ prim - 264]! !
 
-!MethodSpec methodsFor: 'materialization' stamp: 'jmv 10/Aug/2023, 6:41:49 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-materializeAndInstall
-	| theClass method |
+!MethodSpec methodsFor: 'materialization' stamp: 'jmv 4/Dec/2026, 2:23:47 pm (UTC)'!
+materializeAndInstallWithLibraryIndex: libraryIndex
+	| oldMethodOrNil theClass method |
 	theClass := Smalltalk at: classSpec name.
-	isClassSide ifTrue: [ theClass := theClass class ].
+	isClassSide ifTrue: [
+		theClass := theClass class ].
+	oldMethodOrNil := theClass compiledMethodAt: selector ifAbsent: nil.
 	method := self materializeIn: theClass.
+	CodeHistory current
+		addMethodVersion: method
+		libraryIndex: libraryIndex			"Need to build the library registry, and store library index here."
+		positionIndex: sourcePos 			"0 = 'No source code' indicator."
+		oldVersionOrNil: oldMethodOrNil. 	"Not nil if an override."
 	theClass addSelectorSilently: selector withMethod: method.
+	SystemChangeNotifier uniqueInstance doSilently: [
+		theClass organization
+			classify: selector
+			under: (sourcePos = 0
+				ifFalse: [ #LazyCategorization ]
+				ifTrue: [ #unknown ])].
 	^method! !
 
-!MethodSpec methodsFor: 'materialization' stamp: 'jmv 16/Sep/2026, 10:45:42 pm (UTC)'!
+!MethodSpec methodsFor: 'materialization' stamp: 'jmv 4/Dec/2026, 2:24:28 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
 materializeIn: aClass
-"
-Currently:
-	methodTrailer is zeros (No source code pointer)
-	Pragmas are supported. Any other method property is not.
-classSpec isClassSide selector 
-header literals pragmas bytecodes
-"
+
 	| bytesCount method j |
 	bytesCount := bytecodes size.
 	method := CompiledMethod
@@ -794,11 +835,16 @@ header literals pragmas bytecodes
 				lit := Smalltalk bindingOf: varName]].
 		method literalAt: i put: lit].
 	method penultimateLiteral: selector.
-	self pragmaSpecs do: [ :pragmaData |
-		method addPragmaOrProperty: (Pragma
-			for: method
-			selector: pragmaData first 
-			arguments: (pragmaData copyFrom: 2 to: pragmaData size)) ].
+	
+	pragmaSpecs ifNotNil: [ :spec |
+		spec do: [ :pragmaData |
+			method addPragmaOrProperty: (Pragma
+				for: method
+				selector: pragmaData first 
+				arguments: (pragmaData copyFrom: 2 to: pragmaData size)) ]].
+	
+	method properties: method properties, properties.
+		
 	method methodClass: aClass.
 	j := 1.
 	method initialPC to: method endPC do: [ :i |
@@ -806,7 +852,7 @@ header literals pragmas bytecodes
 		j := j + 1 ].
 	^method! !
 
-!MethodSpec class methodsFor: 'instance creation' stamp: 'jmv 16/Sep/2026, 10:43:59 pm (UTC)'!
+!MethodSpec class methodsFor: 'instance creation' stamp: 'jmv 4/Dec/2026, 2:25:54 pm (UTC)'!
 for: aCompiledMethod addClassesTo: anOrderedDictionaryOfClasses
 	"aCompiledMethod is a regular method that exists in the system
 	"
@@ -821,8 +867,6 @@ for: aCompiledMethod addClassesTo: anOrderedDictionaryOfClasses
 	"
 
 	| selector itsClass |
-	"Note: We are currently ignoring any non pragma, non #libraryName property"
-	aCompiledMethod properties propertiesAsArray do: [ :assoc | self assert: assoc key = #libraryName ].
 	selector := aCompiledMethod selector.
 	"Remove prefixes such as 'noclash_', 'noclash003_', noclashMySpecialName_', etc "
 	(selector beginsWith: 'noclash') ifTrue: [
@@ -835,8 +879,9 @@ for: aCompiledMethod addClassesTo: anOrderedDictionaryOfClasses
 		headerSignFlag: aCompiledMethod signFlag
 		header: aCompiledMethod headerWithoutSignFlag
 		literals: (self literalSpecsFor: aCompiledMethod)
-		pragmas: (self pragmaSpecsFor: aCompiledMethod)
-		bytecodes: aCompiledMethod bytecodes.! !
+		pragmasSpecs: (self pragmaSpecsFor: aCompiledMethod)
+		properties: aCompiledMethod propertiesAsArray
+		bytecodes: aCompiledMethod bytecodes! !
 
 !MethodSpec class methodsFor: 'instance creation' stamp: 'jmv 3/Nov/2026, 8:33:31 pm (UTC)'!
 literalSpecsFor: aCompiledMethod
@@ -884,14 +929,14 @@ TextBackgroundColor
 Text + RunArray, NotRunArray, atributos... mhhhhhh
 "! !
 
-!MethodSpec class methodsFor: 'instance creation' stamp: 'jmv 31/Aug/2023, 6:20:30 pm (UTC)'!
+!MethodSpec class methodsFor: 'instance creation' stamp: 'jmv 25/Nov/2026, 5:31:15 pm (UTC)'!
 pragmaSpecsFor: aCompiledMethod
 	"Answer an Array with the information of Pragmas."
 
-	| ps |
-	ps := aCompiledMethod pragmas.
-	ps size = 0 ifTrue: [ ^nil ].
-	^aCompiledMethod pragmas collect: [ :p | Array with: p keyword withAll: p arguments ]! !
+	| pragmas |
+	pragmas := aCompiledMethod pragmas.
+	pragmas size = 0 ifTrue: [ ^nil ].
+	^pragmas collect: [ :p | Array with: p keyword withAll: p arguments ]! !
 
 !MethodSpec class methodsFor: 'services' stamp: 'jmv 3/Nov/2026, 8:31:59 pm (UTC)'!
 classesAssumedToExist
@@ -926,6 +971,17 @@ classesAssumedToExist
 			#Color
 			#TranslucentColor
 		)! !
+
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 2/Dec/2026, 5:17:26 pm (UTC)'!
+sourceCodeBytes
+	^sourceCodeBytes! !
+
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 2/Dec/2026, 12:48:34 pm (UTC)'!
+sourceCodeBytes: aByteArray
+	"This is only set when installing libraries from files.
+	It is not used when creating and saving libraries (the serialized library object has this variable set to nil)."
+	
+	sourceCodeBytes := aByteArray! !
 
 !SmalltalkLibrary methodsFor: 'creation' stamp: 'jmv 25/Apr/2023, 1:50:23 pm (UTC)'!
 buildClassesAndMethods: aBlock
@@ -964,21 +1020,57 @@ classes: classesOrNames classSelectors: classSideSelectors instanceSelectors: in
 		].
 	]! !
 
-!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 9/Jun/2026, 6:07:44 pm (UTC)'!
-writeOnFile: fileEntry
-	"
-	Feature require: 'TestSmalltalkLibraries'.
-	""
-	| sourceForLibrary lib |
-	sourceForLibrary := NoclashABC_SLibExample03.
-	lib := SmalltalkLibrary
-		withClasses: { sourceForLibrary }
-		classSelectors: { sourceForLibrary class selectors }
-		instanceSelectors: { sourceForLibrary selectors }.
-	lib writeOnFile: 'SLibExample03.SLib' asFileEntry
-	"
+!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 1/Dec/2026, 6:37:32 pm (UTC)'!
+buildHeader1H2Size: h2Len sourcesSize: sourcesSize serializedLibSize: serializedLibSize
+	"With MD5 (16byte) checksums"
+	| SmalltalkLibVer header1Length header1 |
+	SmalltalkLibVer := 1.
+	header1Length := 128.
+	header1 := ByteArray streamUtf8Contents: [ :strm |
+		strm nextPutAll: 'SmalltalkLibVer:'; nextUint32Put: SmalltalkLibVer bigEndian: false;
+		nextPutAll: 'Hdr2Len:'; nextUint32Put: h2Len bigEndian: false.
+		strm nextPutAll: 'TxtSize:'; nextUint32Put: sourcesSize bigEndian: false;
+		nextPutAll:'MD5:'; nextPutAll: #[31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46].
+		strm nextPutAll: 'BinSize:'; nextUint32Put: serializedLibSize bigEndian: false;
+		nextPutAll:'MD5:'; nextPutAll: #[51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66].
+		(header1Length-strm position) timesRepeat: [ strm nextPut: $~ ]].
+	^header1! !
+
+!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 1/Dec/2026, 6:32:49 pm (UTC)'!
+buildHeader2: aFeatureSpec
+
+	^ByteArray streamUtf8Contents: [ :strm | | n v |
+		n := aFeatureSpec provides name asPlainString.
+		v := aFeatureSpec provides version.
+		strm nextPutAll: 'Provides'; nextPutAll: n; nextPut: 0; "Null terminated"
+			nextUint32Put: v patch bigEndian: false;
+			nextUint16Put: v minor bigEndian: false;
+			nextUint16Put: v major bigEndian: false. 	"patch-minor-major(LE).v1.3.1234"
+		aFeatureSpec requires do: [ :req | | minV maxV |
+			n := req name asPlainString.
+			minV := req minVersion.
+			maxV := req maxVersion.
+			strm nextPutAll: 'Requires'; nextPutAll: n; nextPut: 0; "Null terminated"
+				nextUint32Put: minV patch bigEndian: false;
+				nextUint16Put: minV minor bigEndian: false;
+				nextUint16Put: minV major bigEndian: false; 	"patch-minor-major(LE).v1.3.1234"
+				nextUint32Put: (maxV patch min: 16rFFFFFFFF) bigEndian: false;
+				nextUint16Put: (maxV minor min: 16rFFFF) bigEndian: false;
+				nextUint16Put: (maxV major min: 16rFFFF) bigEndian: false ]. 	"patch-minor-major(LE).v3.*.*"
+		
+		16-(strm position-1\\16+1) timesRepeat: [ strm nextPut: $~ ].
+		strm nextPutAll: '---------------'; newLine ]! !
+
+!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 4/Dec/2026, 2:24:43 pm (UTC)'!
+writeOnFile: fileEntry featureSpec: aFeatureSpec sources: sources
+
+	| serializedSLib header1 header2 |
+	sourceCodeBytes := nil.
+	serializedSLib := ReferenceStream streamedRepresentationOf: self.
+	header2 := self buildHeader2: aFeatureSpec.
+	header1 := self buildHeader1H2Size: header2 size sourcesSize: sources size serializedLibSize: serializedSLib size.
 	fileEntry forceWriteStreamDo: [ :fileStream |
-		(ReferenceStream on: fileStream) nextPut: self ].! !
+		fileStream nextPutAll: header1; nextPutAll: header2; nextPutAll: sources; nextPutAll: serializedSLib ].! !
 
 !SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 23/Sep/2025, 8:58:19 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
@@ -1004,13 +1096,16 @@ canBeInstalled
 
 	^true! !
 
-!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 23/Sep/2025, 8:57:24 pm (UTC)'!
+!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 4/Dec/2026, 2:26:38 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
 installLibrary
 	"Install classes. Merge into existing classes if appropriate.
 	Note: It is absolutely crucial to have called #canBeInstalled before,
 	and have received a positive answer."
+
+	| nextLibraryIndex |
 	
+	nextLibraryIndex := self class installedLibraries size + 1.
 	classSpecs do: [ :classSpec |
 		classSpec equalsExisting ifFalse: [
 			classSpec materializeAndInstall ]].
@@ -1029,7 +1124,10 @@ installLibrary
 
 	"Install methods"
 	methodSpecs do: [ :methodSpec |
-		methodSpec materializeAndInstall ].! !
+		methodSpec materializeAndInstallWithLibraryIndex: nextLibraryIndex ].
+	
+	"Add to Registry"
+	self class installedLibraries add: self.! !
 
 !SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 31/Jul/2025, 1:06:32 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
@@ -1134,7 +1232,7 @@ updateAffectedClassesFormat: doIt
 						modifiedShapeClass setFormat: format ]]]]].
 	^true.! !
 
-!SmalltalkLibrary class methodsFor: 'instance creation' stamp: 'jmv 24/Apr/2023, 5:27:42 pm (UTC)'!
+!SmalltalkLibrary class methodsFor: 'instance creation' stamp: 'jmv 4/Dec/2026, 2:27:40 pm (UTC)'!
 withClasses: arrayOfClasses classSelectors: arrayOfClassSelectors instanceSelectors: arrayOfInstanceSelectors
 	"
 	SmalltalkLibrary
@@ -1147,14 +1245,25 @@ withClasses: arrayOfClasses classSelectors: arrayOfClassSelectors instanceSelect
 		classSelectors: arrayOfClassSelectors
 		instanceSelectors: arrayOfInstanceSelectors! !
 
-!SmalltalkLibrary class methodsFor: 'file io' stamp: 'jmv 4/Sep/2023, 3:15:41 pm (UTC)'!
+!SmalltalkLibrary class methodsFor: 'file io' stamp: 'jmv 4/Dec/2026, 2:25:21 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-readFromFileNamed: fileName
-	"
-	(SmalltalkLibrary readFromFileNamed: 'SLibExample03.SLib')
-		canBeInstalled
-	"
-	"que pasa si el file no existe?"
-	| bytes |
-	bytes := BasicFileServices binaryContentsOf: fileName.
-	^(ReferenceStream on: bytes readStream) next! !
+readFromFileNamed: pathName
+
+	| bytes hdr1Len hdr2Len sourcesSize serializedSLibSize sourcesStart sourcesEnd sourcesBytes sLibObject |
+	bytes := BasicFileServices binaryContentsIn: pathName.
+	hdr1Len := 128.
+	hdr2Len := bytes int32At: 29 bigEndian: false.
+	sourcesSize := bytes int32At: 41 bigEndian: false.
+	serializedSLibSize := bytes int32At: 73 bigEndian: false.
+	sourcesStart := hdr1Len + hdr2Len + 1.
+	sourcesEnd := sourcesStart + sourcesSize - 1.
+	sourcesBytes := bytes copyFrom: sourcesStart to: sourcesEnd.
+	sLibObject := (ReferenceStream on: (bytes readStream position: sourcesEnd)) next.
+	sLibObject sourceCodeBytes: sourcesBytes.
+	^sLibObject! !
+
+!SmalltalkLibrary class methodsFor: 'installed registry' stamp: 'jmv 2/Dec/2026, 5:03:31 pm (UTC)'!
+installedLibraries
+	InstalledLibraries ifNil: [
+		InstalledLibraries := OrderedCollection new ].
+	^InstalledLibraries! !
