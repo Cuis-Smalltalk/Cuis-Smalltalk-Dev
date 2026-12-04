@@ -1,6 +1,6 @@
-'From Cuis7.9 [latest update: #8299] on 28 October 2026 at 12:06:17 pm'!
+'From Cuis7.9 [latest update: #8427] on 4 December 2026 at 3:53:13 pm'!
 'Description '!
-!provides: 'ToolsTests' '1.3.1'!
+!provides: 'ToolsTests' '1.4.0'!
 !requires: 'DynamicallyCodeCreatingTestSupport' '1.0.0' '1.*.*'!
 SystemOrganization addCategory: #'ToolsTests-Browser'!
 SystemOrganization addCategory: #'ToolsTests-Changes'!
@@ -20,6 +20,16 @@ DynamicallyCodeCreatingTest subclass: #ChangesTest
 	category: 'ToolsTests-Changes'!
 !classDefinition: 'ChangesTest class' category: #'ToolsTests-Changes'!
 ChangesTest class
+	instanceVariableNames: ''!
+
+!classDefinition: #DoubleKeystrokeMonitorTest category: #'ToolsTests-Autocompletion'!
+TestCase subclass: #DoubleKeystrokeMonitorTest
+	instanceVariableNames: 'shortcutMonitor'
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'ToolsTests-Autocompletion'!
+!classDefinition: 'DoubleKeystrokeMonitorTest class' category: #'ToolsTests-Autocompletion'!
+DoubleKeystrokeMonitorTest class
 	instanceVariableNames: ''!
 
 !classDefinition: #SmalltalkCompleterTest category: #'ToolsTests-Autocompletion'!
@@ -123,7 +133,7 @@ TestSuiteTest class
 	instanceVariableNames: ''!
 
 
-!TaskbarTest commentStamp: '<historical>' prior: 0!
+!TaskbarTest commentStamp: '<historical>'!
 Tests for the Taskbar.!
 
 !ChangesTest methodsFor: 'assertions' stamp: 'jmv 31/Jul/2023, 4:35:38 pm (UTC)'!
@@ -435,6 +445,119 @@ test06RenamingAClassShouldBeLogged
 		self assertIsLoggedOnce: '!!classRenamed: #', self testDataClassName, ' as: #NewTestClass__ stamp:'.
 		self assertIsLoggedOnce: 'Smalltalk renameClassNamed: #', self testDataClassName, ' as: #NewTestClass__'.
 	]! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'setUp/tearDown' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+setUp
+
+	shortcutMonitor := DoubleKeystrokeMonitor
+		typedWithinMilliseconds: self millisecondsToComplete! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'test objects' stamp: 'HAW 24/Nov/2026, 11:55:45 am (UTC)'!
+millisecondsToComplete
+
+	^300! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'test support' stamp: 'HAW 4/Dec/2026, 6:52:06 pm (UTC)'!
+type: aCharacter pressing: aModifierButtonsMask at: aTimeStamp
+
+	| keystroke |
+
+	keystroke := KeyboardEvent new
+		setType: #keystroke
+		buttons: aModifierButtonsMask
+		position: 0@0
+		keyValue: aCharacter asciiValue
+		hand: UISupervisor ui activeHand
+		stamp: aTimeStamp.
+
+	shortcutMonitor typed: keystroke! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'test support' stamp: 'HAW 24/Nov/2026, 12:00:23 pm (UTC)'!
+typeShiftTabAt: aTimeStamp
+
+	self type: Character tab pressing: InputSensor shiftKey at: aTimeStamp! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'test support' stamp: 'HAW 24/Nov/2026, 12:00:23 pm (UTC)'!
+typeSpaceAt: aTimeStamp
+
+	self type: Character space pressing: 0 at: aTimeStamp! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'test support' stamp: 'HAW 24/Nov/2026, 12:00:23 pm (UTC)'!
+typeTabAt: aTimeStamp
+
+	self type: Character tab pressing: 0 at: aTimeStamp! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test01_IsNotCompletedBeforeAnyKeystroke
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test02_IsNotCompletedByFirstKeystroke
+
+	self typeTabAt: 1000.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test03_IsCompletedBySameKeyTypedAgainInTime
+
+	self typeTabAt: 1000.
+	self typeTabAt: 1000 + self millisecondsToComplete.
+
+	self assert: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test04_IsNotCompletedBySameKeyTypedAgainLate
+
+	self typeTabAt: 1000.
+	self typeTabAt: 1000 + self millisecondsToComplete + 1.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test05_IsNotCompletedByAnotherKeyTypedInTime
+
+	self typeTabAt: 1000.
+	self typeSpaceAt: 1100.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test06_IsNotCompletedBySameKeyTypedPressingOtherModifiers
+
+	self typeTabAt: 1000.
+	self typeShiftTabAt: 1100.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test07_IsNotCompletedWhenAnotherKeyIsTypedInBetween
+
+	self typeTabAt: 1000.
+	self typeSpaceAt: 1050.
+	self typeTabAt: 1100.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test08_IsNotCompletedBySameKeyTypedThreeTimes
+
+	self typeTabAt: 1000.
+	self typeTabAt: 1100.
+	self typeTabAt: 1200.
+
+	self deny: shortcutMonitor isCompleted! !
+
+!DoubleKeystrokeMonitorTest methodsFor: 'tests' stamp: 'HAW 1/Dec/2026, 11:56:05 am (UTC)'!
+test09_IsCompletedAgainBySameKeyTypedFourTimes
+
+	self typeTabAt: 1000.
+	self typeTabAt: 1100.
+	self typeTabAt: 1200.
+	self typeTabAt: 1300.
+
+	self assert: shortcutMonitor isCompleted! !
 
 !SmalltalkCompleterTest methodsFor: 'testing' stamp: 'jmv 14/Mar/2025, 2:24:30 pm (UTC)'!
 testMessages
@@ -1006,6 +1129,96 @@ test053_AutocompletesEntriesFor_patternBinary_doestNotAutocompleteMethodOfSameCl
 
 	self assert: completer entries size equals: 0! !
 
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+test054_AutocompletesKeywordMessage_WithSelectorsBeginningWithItsWrittenKeywords
+
+	self
+		assertEntriesOfKeywordMessageWhenBrowsing: 'm1 self should: [] raise: Error '
+		areSelectorsOf: SmalltalkCompleterTest
+		beginningWith: 'should:raise:'! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+test055_AutocompletesKeywordMessage_WithSelectorsBeginningWithTheKeywordBeingTypedToo
+
+	self
+		assertEntriesOfKeywordMessageWhenBrowsing: 'm1 self should: [] raise: Error with'
+		areSelectorsOf: SmalltalkCompleterTest
+		beginningWith: 'should:raise:with'! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+test056_AutocompletesKeywordMessage_IgnoringTheKeywordsOfItsArguments
+
+	self
+		assertEntriesOfKeywordMessageWhenBrowsing: 'm1 self should: [ 1 max: 2 ] raise: (Error new signal: 3) '
+		areSelectorsOf: SmalltalkCompleterTest
+		beginningWith: 'should:raise:'! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+test057_AutocompletesKeywordMessage_IgnoringTheKeywordsOfPreviousStatements
+
+	self
+		assertEntriesOfKeywordMessageWhenBrowsing: 'm1 self assert: true. self should: [] '
+		areSelectorsOf: SmalltalkCompleterTest
+		beginningWith: 'should:'! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+test058_AutocompletesKeywordMessage_WhenItIsWrittenInsideABlock
+
+	self
+		assertEntriesOfKeywordMessageWhenBrowsing: 'm1 self should: [ self firstKeyword: 1 '
+		areSelectorsOf: SmalltalkCompleterTest
+		beginningWith: 'firstKeyword:'! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test059_AutocompletesKeywordMessage_WithSelectorsForUnknownClasses_WhenTheReceiverIsUnknown
+
+	self assertEntriesAreSelectorsForUnknownClasses:
+		(self autocompleteKeywordMessageBrowsing: 'm1 unknownReceiver firstKeyword: 1 ')! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test060_DoesNotAutocompleteKeywordMessage_WhenNoKeywordIsWritten
+
+	self denyHasEntries: (self autocompleteKeywordMessageBrowsing: 'm1 self ')! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test061_DoesNotAutocompleteKeywordMessage_WhenAnArgumentIsBeingWritten
+
+	self denyHasEntries:
+		(self autocompleteKeywordMessageBrowsing: 'm1 self should: [] raise: Error')! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test062_InsertsTheKeywordsNotWritten_WhenAutocompletingKeywordMessage
+
+	| completer |
+
+	completer := self autocompleteKeywordMessageBrowsing: 'm1 self should: [] raise: Error '.
+
+	self
+		assert: (completer notWrittenPartOf: #should:raise:withExceptionDo:)
+		equals: #withExceptionDo:! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test063_ReplacesTheKeywordBeingTyped_WhenAutocompletingKeywordMessage
+
+	| completer sourceCode |
+
+	sourceCode := 'm1 self should: [] raise: Error with'.
+	completer := self autocompleteKeywordMessageBrowsing: sourceCode.
+
+	self assert: completer startOfTextToReplace equals: (sourceCode findString: 'with')! !
+
+!SmalltalkCompleterTest methodsFor: 'tests' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+test064_InsertsTheWholeEntry_WhenAutocompletingAfterKeywordMessage
+
+	| completer |
+
+	completer := self autocompleteKeywordMessageBrowsing: 'm1 self should: [] raise: Error '.
+	completer computeEntries.
+
+	self
+		assert: (completer notWrittenPartOf: #should:raise:withExceptionDo:)
+		equals: #should:raise:withExceptionDo:! !
+
 !SmalltalkCompleterTest methodsFor: 'test objects' stamp: 'jmv 28/Oct/2026, 3:05:51 pm (UTC)'!
 createCompleterForBrowsing: sourceCode 
 	
@@ -1085,6 +1298,17 @@ autocompleteEntriesForWorkspaceWith: sourceCode binding: aVariableName to: aValu
 	completer computeEntries.
 	
 	^ completer! !
+
+!SmalltalkCompleterTest methodsFor: 'test support' stamp: 'HAW 2/Dec/2026, 6:35:20 pm (UTC)'!
+autocompleteKeywordMessageBrowsing: sourceCode
+
+	| completer |
+
+	completer := self createCompleterForBrowsing: sourceCode.
+
+	completer computeEntriesOfIncompleteKeywordMessage.
+
+	^completer! !
 
 !SmalltalkCompleterTest methodsFor: 'test support' stamp: 'NPM 18/Mar/2020, 10:32:34 pm (UTC)'!
 browseClass: aClass 
@@ -1226,6 +1450,18 @@ assertEntriesOf: aCompleter areUnaryAndBinarySelectorsOf: aClass
 		detectedPossibleInvalidSelector: #()
 		suggested: (self using: aCompleter addUnaryAndBinarySelectorsOf: aClass).
 	! !
+
+!SmalltalkCompleterTest methodsFor: 'assertions' stamp: 'HAW 2/Dec/2026, 6:35:41 pm (UTC)'!
+assertEntriesOfKeywordMessageWhenBrowsing: sourceCode areSelectorsOf: aClass beginningWith: aPrefix
+
+	| completer |
+
+	completer := self autocompleteKeywordMessageBrowsing: sourceCode.
+
+	self
+		assertEntriesOf: completer
+		areAllSelectorsOf: aClass
+		beginningWith: aPrefix! !
 
 !SmalltalkCompleterTest methodsFor: 'assertions' stamp: 'NPM 18/Mar/2020, 11:58:16 pm (UTC)'!
 assertEntriesWhenBrowsing: sourceCode areIdentifiersBeginningWith: aPrefix
