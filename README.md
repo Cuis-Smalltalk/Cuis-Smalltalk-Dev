@@ -1,4 +1,4 @@
-# Cuis Smalltalk v.7.9 Rolling Release
+# Cuis Smalltalk v.7.11 Rolling Release
 
 ## About Cuis
 

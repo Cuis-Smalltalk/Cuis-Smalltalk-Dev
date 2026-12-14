@@ -1,7 +1,6 @@
 'From Cuis7.7 [latest update: #7780] on 25 December 2025 at 12:12:18 pm'!
 'Description '!
-!provides: 'JSON' '1.29.0'!
-!requires: 'Cuis-Base' '7.9.8257' '7.*.*'!
+!provides: 'JSON' '1.30.0'!
 SystemOrganization addCategory: #JSON!
 
 
