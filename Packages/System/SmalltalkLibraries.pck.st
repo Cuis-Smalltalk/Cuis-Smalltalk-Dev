@@ -1,6 +1,6 @@
-'From Cuis7.9 [latest update: #8425] on 4 December 2026 at 11:28:50 am'!
+'From Cuis7.11 [latest update: #8451] on 18 December 2026 at 2:30:26 pm'!
 'Description '!
-!provides: 'SmalltalkLibraries' '1.7.0'!
+!provides: 'SmalltalkLibraries' '1.9.0'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Code Model'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Dynamic Libraries'!
 SystemOrganization addCategory: #SmalltalkLibraries!
@@ -58,7 +58,7 @@ MethodSpec class
 
 !classDefinition: #SmalltalkLibrary category: #'SmalltalkLibraries-Dynamic Libraries'!
 Object subclass: #SmalltalkLibrary
-	instanceVariableNames: 'classSpecs methodSpecs sourceCodeBytes'
+	instanceVariableNames: 'classSpecs methodSpecs sourceCodeBytes featureSpec'
 	classVariableNames: 'InstalledLibraries'
 	poolDictionaries: ''
 	category: 'SmalltalkLibraries-Dynamic Libraries'!
@@ -97,7 +97,7 @@ A MethodSpec describes a CompiledMethod. It includes enough detail for a real Co
 - It is easy to serialize and deserialize. Nothing special to take care of.!
 
 !SmalltalkLibrary commentStamp: '<historical>'!
-A SmalltalkLibrary defines a set of classes and methods that can be loaded into a running Cuis image. Its parts, instances of ClassSpec and MethodSpec are not actual Classes and CompiledMethods, but regular objects. Actual Classes and CompiledMethods are created from them at load time.!
+A SmalltalkLibrary defines a set of classes and methods that can be loaded into a running Cuis image. Its parts, instances of ClassSpec and MethodSpec are not actual Classes and CompiledMethods, but regular objects. Actual Classes and CompiledMethods are created from them at install time.!
 
 !BasicFileServices class methodsFor: 'services' stamp: 'jmv 1/Dec/2026, 8:49:32 pm (UTC)'!
 binaryContents: aByteArrayOrString in: pathName
@@ -411,20 +411,18 @@ instVarCountBeforeInstall
 
 	^instVarCountBeforeInstall! !
 
-!ClassSpec methodsFor: 'materialization' stamp: 'jmv 10/Aug/2023, 7:14:14 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-materializeAndInstall
+!ClassSpec methodsFor: 'materialization' stamp: 'jmv 10/Dec/2026, 7:08:08 pm (UTC)'!
+materializeAndInstallIn: aSmalltalkLibrary
 	
 	^self doesExist
-		ifFalse: [ self materializeNewClass ]
+		ifFalse: [ self materializeNewClassIn: aSmalltalkLibrary ]
 		ifTrue: [ self mergeInto: (Smalltalk at: name) ].! !
 
-!ClassSpec methodsFor: 'materialization' stamp: 'jmv 12/May/2025, 3:15:11 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-materializeNewClass
+!ClassSpec methodsFor: 'materialization' stamp: 'jmv 11/Dec/2026, 8:36:28 pm (UTC)'!
+materializeNewClassIn: aSmalltalkLibrary
 	"Only for new classes	"
 
-	| newClass metaclass newMeta builder category |
+	| newClass metaclass newMeta builder |
 	builder := ClassBuilder new.
 	newClass := builder
 		newSubclassOf: (superclass ifNotNil: [ Smalltalk at: superclass name ])
@@ -451,8 +449,7 @@ materializeNewClass
 
 	"... classify ..."
 	(Smalltalk includesKey: #SystemOrganization) ifTrue: [
-		category := nil.
-		Smalltalk organization classify: newClass name under: category ].
+		Smalltalk organization classify: newClass name under: aSmalltalkLibrary descriptiveString ].
 	Smalltalk at: newClass name put: newClass.
 	"ver si falta algo de
 	name:subclassOf:type:instanceVariableNames:classVariableNames:poolDictionaries:category:unsafe:
@@ -794,24 +791,26 @@ returnField
 		ifTrue: [self error: 'only meaningful for quick-return']
 		ifFalse: [^ prim - 264]! !
 
-!MethodSpec methodsFor: 'materialization' stamp: 'jmv 4/Dec/2026, 2:23:47 pm (UTC)'!
-materializeAndInstallWithLibraryIndex: libraryIndex
-	| oldMethodOrNil theClass method |
+!MethodSpec methodsFor: 'materialization' stamp: 'jmv 18/Dec/2026, 3:52:08 pm (UTC)'!
+materializeAndInstallWithLibraryIndex: libraryIndex specIndex: specIndex
+	| oldMethodOrNil theClass method pos |
 	theClass := Smalltalk at: classSpec name.
 	isClassSide ifTrue: [
 		theClass := theClass class ].
 	oldMethodOrNil := theClass compiledMethodAt: selector ifAbsent: nil.
 	method := self materializeIn: theClass.
+	pos := sourcePos ifNil: [0]. 	"0 means no source."
 	CodeHistory current
 		addMethodVersion: method
-		libraryIndex: libraryIndex			"Need to build the library registry, and store library index here."
-		positionIndex: sourcePos 			"0 = 'No source code' indicator."
+		libraryIndex: libraryIndex
+		sourcePosition: pos
+		specIndex: specIndex
 		oldVersionOrNil: oldMethodOrNil. 	"Not nil if an override."
 	theClass addSelectorSilently: selector withMethod: method.
 	SystemChangeNotifier uniqueInstance doSilently: [
 		theClass organization
 			classify: selector
-			under: (sourcePos = 0
+			under: (pos = 0
 				ifFalse: [ #LazyCategorization ]
 				ifTrue: [ #unknown ])].
 	^method! !
@@ -972,6 +971,23 @@ classesAssumedToExist
 			#TranslucentColor
 		)! !
 
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 11/Dec/2026, 8:29:04 pm (UTC)'!
+classCategoryForNewClasses
+	featureSpec ifNotNil: [
+		^featureSpec provides name asPlainString, ' [lib]' ].
+	^'unnamed [lib]'! !
+
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 11/Dec/2026, 8:36:19 pm (UTC)'!
+descriptiveString
+	featureSpec ifNotNil: [
+		^featureSpec provides name asPlainString, ' [lib]' ].
+	^'unnamed [lib]'! !
+
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 11/Dec/2026, 7:32:35 pm (UTC)'!
+featureSpec: aFeatureSpec
+
+	featureSpec := aFeatureSpec.! !
+
 !SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 2/Dec/2026, 5:17:26 pm (UTC)'!
 sourceCodeBytes
 	^sourceCodeBytes! !
@@ -1036,38 +1052,44 @@ buildHeader1H2Size: h2Len sourcesSize: sourcesSize serializedLibSize: serialized
 		(header1Length-strm position) timesRepeat: [ strm nextPut: $~ ]].
 	^header1! !
 
-!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 1/Dec/2026, 6:32:49 pm (UTC)'!
-buildHeader2: aFeatureSpec
+!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 11/Dec/2026, 7:30:47 pm (UTC)'!
+buildHeader2
+	"Strings are written as UTF-8, Null terminated."
+	"SemanticVersion:
+		patch-minor-major (i.e. Little Endian)., for example: v1.3.1234 is written 1234, then 3, then 1.
+		patch: uint32. minor: uint16. major: uint16."
 
-	^ByteArray streamUtf8Contents: [ :strm | | n v |
-		n := aFeatureSpec provides name asPlainString.
-		v := aFeatureSpec provides version.
-		strm nextPutAll: 'Provides'; nextPutAll: n; nextPut: 0; "Null terminated"
-			nextUint32Put: v patch bigEndian: false;
-			nextUint16Put: v minor bigEndian: false;
-			nextUint16Put: v major bigEndian: false. 	"patch-minor-major(LE).v1.3.1234"
-		aFeatureSpec requires do: [ :req | | minV maxV |
-			n := req name asPlainString.
-			minV := req minVersion.
-			maxV := req maxVersion.
-			strm nextPutAll: 'Requires'; nextPutAll: n; nextPut: 0; "Null terminated"
-				nextUint32Put: minV patch bigEndian: false;
-				nextUint16Put: minV minor bigEndian: false;
-				nextUint16Put: minV major bigEndian: false; 	"patch-minor-major(LE).v1.3.1234"
-				nextUint32Put: (maxV patch min: 16rFFFFFFFF) bigEndian: false;
-				nextUint16Put: (maxV minor min: 16rFFFF) bigEndian: false;
-				nextUint16Put: (maxV major min: 16rFFFF) bigEndian: false ]. 	"patch-minor-major(LE).v3.*.*"
+	^ByteArray streamUtf8Contents: [ :strm |
+		featureSpec ifNotNil: [ | n v |
+			n := featureSpec provides name asPlainString.
+			v := featureSpec provides version.
+			strm
+				nextPutAll: 'Provides'; nextPutAll: n; nextPut: 0;
+				nextUint32Put: v patch bigEndian: false;
+				nextUint16Put: v minor bigEndian: false;
+				nextUint16Put: v major bigEndian: false.
+			featureSpec requires do: [ :req | | minV maxV |
+				n := req name asPlainString.
+				minV := req minVersion.
+				maxV := req maxVersion.
+				strm nextPutAll: 'Requires'; nextPutAll: n; nextPut: 0;
+					nextUint32Put: minV patch bigEndian: false;
+					nextUint16Put: minV minor bigEndian: false;
+					nextUint16Put: minV major bigEndian: false;
+					nextUint32Put: (maxV patch min: 16rFFFFFFFF) bigEndian: false;
+					nextUint16Put: (maxV minor min: 16rFFFF) bigEndian: false;
+					nextUint16Put: (maxV major min: 16rFFFF) bigEndian: false ]].
 		
 		16-(strm position-1\\16+1) timesRepeat: [ strm nextPut: $~ ].
 		strm nextPutAll: '---------------'; newLine ]! !
 
-!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 4/Dec/2026, 2:24:43 pm (UTC)'!
-writeOnFile: fileEntry featureSpec: aFeatureSpec sources: sources
+!SmalltalkLibrary methodsFor: 'file io' stamp: 'jmv 11/Dec/2026, 8:22:09 pm (UTC)'!
+writeOnFile: fileEntry sources: sources
 
 	| serializedSLib header1 header2 |
 	sourceCodeBytes := nil.
 	serializedSLib := ReferenceStream streamedRepresentationOf: self.
-	header2 := self buildHeader2: aFeatureSpec.
+	header2 := self buildHeader2.
 	header1 := self buildHeader1H2Size: header2 size sourcesSize: sources size serializedLibSize: serializedSLib size.
 	fileEntry forceWriteStreamDo: [ :fileStream |
 		fileStream nextPutAll: header1; nextPutAll: header2; nextPutAll: sources; nextPutAll: serializedSLib ].! !
@@ -1096,7 +1118,7 @@ canBeInstalled
 
 	^true! !
 
-!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 4/Dec/2026, 2:26:38 pm (UTC)'!
+!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 18/Dec/2026, 5:30:08 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
 installLibrary
 	"Install classes. Merge into existing classes if appropriate.
@@ -1104,30 +1126,30 @@ installLibrary
 	and have received a positive answer."
 
 	| nextLibraryIndex |
-	
-	nextLibraryIndex := self class installedLibraries size + 1.
-	classSpecs do: [ :classSpec |
-		classSpec equalsExisting ifFalse: [
-			classSpec materializeAndInstall ]].
-	
-	self updateAffectedClassesFormat: true.
-
-	"Convert existing methods to new class shapes if needed.
-	(ClassSpecs are allowed to add new instance variables to existing classes).
-	Failure during this phase is catastrophic."
-	self remapExistingMethodsInstVarAccesses: true.
-
-	"Convert method specs to the final shape classes will have.
-	(Maybe different because of instance variables in the actual classes that
-	are reordered or missing in ClassSpecs)"
-	self remapMethodSpecInstVarAccesses: true.
-
-	"Install methods"
-	methodSpecs do: [ :methodSpec |
-		methodSpec materializeAndInstallWithLibraryIndex: nextLibraryIndex ].
-	
-	"Add to Registry"
-	self class installedLibraries add: self.! !
+	ChangeSet installing: self descriptiveString do: [
+		nextLibraryIndex := self class installedLibraries size + 1.
+		classSpecs do: [ :classSpec |
+			classSpec equalsExisting ifFalse: [
+				classSpec materializeAndInstallIn: self ]].
+		
+		self updateAffectedClassesFormat: true.
+		
+		"Convert existing methods to new class shapes if needed.
+		(ClassSpecs are allowed to add new instance variables to existing classes).
+		Failure during this phase is catastrophic."
+		self remapExistingMethodsInstVarAccesses: true.
+		
+		"Convert method specs to the final shape classes will have.
+		(Maybe different because of instance variables in the actual classes that
+		are reordered or missing in ClassSpecs)"
+		self remapMethodSpecInstVarAccesses: true.
+		
+		"Install methods"
+		methodSpecs withIndexDo: [ :methodSpec :methodSpecIndex |
+			methodSpec materializeAndInstallWithLibraryIndex: nextLibraryIndex specIndex: methodSpecIndex ].
+		
+		"Add to Registry"
+		self class installedLibraries add: self ].! !
 
 !SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 31/Jul/2025, 1:06:32 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
@@ -1245,25 +1267,41 @@ withClasses: arrayOfClasses classSelectors: arrayOfClassSelectors instanceSelect
 		classSelectors: arrayOfClassSelectors
 		instanceSelectors: arrayOfInstanceSelectors! !
 
-!SmalltalkLibrary class methodsFor: 'file io' stamp: 'jmv 4/Dec/2026, 2:25:21 pm (UTC)'!
-!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
-readFromFileNamed: pathName
-
-	| bytes hdr1Len hdr2Len sourcesSize serializedSLibSize sourcesStart sourcesEnd sourcesBytes sLibObject |
-	bytes := BasicFileServices binaryContentsIn: pathName.
-	hdr1Len := 128.
-	hdr2Len := bytes int32At: 29 bigEndian: false.
-	sourcesSize := bytes int32At: 41 bigEndian: false.
-	serializedSLibSize := bytes int32At: 73 bigEndian: false.
-	sourcesStart := hdr1Len + hdr2Len + 1.
-	sourcesEnd := sourcesStart + sourcesSize - 1.
-	sourcesBytes := bytes copyFrom: sourcesStart to: sourcesEnd.
-	sLibObject := (ReferenceStream on: (bytes readStream position: sourcesEnd)) next.
-	sLibObject sourceCodeBytes: sourcesBytes.
-	^sLibObject! !
-
 !SmalltalkLibrary class methodsFor: 'installed registry' stamp: 'jmv 2/Dec/2026, 5:03:31 pm (UTC)'!
 installedLibraries
 	InstalledLibraries ifNil: [
 		InstalledLibraries := OrderedCollection new ].
 	^InstalledLibraries! !
+
+!SmalltalkLibrary class methodsFor: 'unknown' stamp: 'jmv 15/Dec/2026, 6:22:16 pm (UTC)'!
+!methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
+readFromFileNamed: pathName
+
+	| bytes hdr1Len hdr2Len sourcesSize serializedSLibSize providesName sourcesStart sourcesEnd sourcesBytes sLibObject providesLabelSize providesVmajor providesVminor providesVpatch providesVersion providedFeature |
+	bytes := BasicFileServices binaryContentsIn: pathName.
+	hdr1Len := 128.
+	hdr2Len := bytes int32At: 29 bigEndian: false.
+	sourcesSize := bytes int32At: 41 bigEndian: false.
+	serializedSLibSize := bytes int32At: 73 bigEndian: false.
+
+	sourcesStart := hdr1Len + hdr2Len + 1.
+	sourcesEnd := sourcesStart + sourcesSize - 1.
+	sourcesBytes := bytes copyFrom: sourcesStart to: sourcesEnd.
+	
+	sLibObject := (ReferenceStream on: (bytes readStream position: sourcesEnd)) next.
+	sLibObject sourceCodeBytes: sourcesBytes.
+	hdr2Len > 16 ifTrue: [
+		providesLabelSize := 'Provides' size.
+		providesName := UnicodeString fromUtf8Bytes: bytes startingAt: hdr1Len + providesLabelSize + 1 stopAtNull: true.
+		providesVpatch := bytes uint32At: hdr1Len + providesLabelSize + providesName utf8BytesSize + 1 bigEndian: true.
+		providesVminor := bytes uint16At: hdr1Len + providesLabelSize + providesName utf8BytesSize + 5 bigEndian: true.
+		providesVmajor := bytes uint16At: hdr1Len + providesLabelSize + providesName utf8BytesSize + 7 bigEndian: true.
+		providesVersion := SemanticVersion major: providesVmajor minor: providesVminor patch: providesVpatch.
+		providedFeature := Feature name: providesName version: providesVersion.
+	
+		"Falta leer los requerimientos"
+		
+		sLibObject featureSpec: (FeatureSpec provides: providedFeature requires: #()).
+		].
+	
+	^sLibObject! !
