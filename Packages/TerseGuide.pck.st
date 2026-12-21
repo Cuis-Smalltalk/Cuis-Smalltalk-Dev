@@ -1,6 +1,6 @@
-'From Cuis7.9 [latest update: #8385] on 18 November 2026 at 10:47:13 am'!
+'From Cuis7.11 [latest update: #8451] on 21 December 2026 at 2:44:22 pm'!
 'Description Add ability to dynamically add topic pages from other sources.'!
-!provides: 'TerseGuide' '1.154.0'!
+!provides: 'TerseGuide' '1.155.0'!
 SystemOrganization addCategory: #TerseGuide!
 
 
@@ -1012,7 +1012,7 @@ x _  1. y _ 0.
 
 '! !
 
-!TerseGuideHelp class methodsFor: 'pages' stamp: 'dhn 23/Feb/2016, 3:15:00 pm (UTC)'!
+!TerseGuideHelp class methodsFor: 'pages' stamp: 'jmv 21/Dec/2026, 5:44:07 pm (UTC)'!
 feature
 	"Features"
 	^
@@ -1044,8 +1044,8 @@ Feature require: #''Feature-Name''.
 
 "Cuis will search for packages (*.pck.st) which supply the feature in...
 
-1. the image directory and its subdirectories ''Packages'' and ''CompatibilityPackages'' 
-2. siblings of the image directory whose names start with ''Cuis-Smalltalk*'' and their subdirectories named ''Packages'' and ''CompatibilityPackages''.
+1. the image directory.
+2. sibling of the image directory named ''Packages'' and its subdirectories.
 "
 
 Smalltalk imagePath.		"Cuis image directory"
