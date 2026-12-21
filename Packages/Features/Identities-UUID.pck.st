@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:39:03 pm'!
 'Description Code was filed out from Squeak 4.5 and ported to Cuis with few changes by David Graham.'!
-!provides: 'Identities-UUID' '1.11.0'!
+!provides: 'Identities-UUID' '1.12.0'!
 SystemOrganization addCategory: #'Identities-UUID'!
 
 
@@ -25,13 +25,13 @@ UUID class
 	instanceVariableNames: ''!
 
 
-!UUIDGenerator commentStamp: '<historical>' prior: 0!
+!UUIDGenerator commentStamp: '<historical>'!
 This class generates a pseudo-random UUID
 by John M McIntosh johnmci@smalltalkconsulting.com
 
 See http://www.webdav.org/specs/draft-leach-uuids-guids-01.txt!
 
-!UUID commentStamp: '<historical>' prior: 0!
+!UUID commentStamp: '<historical>'!
 A class to generate UUID
 by John M McIntosh johnmci@smalltalkconsulting.com
 

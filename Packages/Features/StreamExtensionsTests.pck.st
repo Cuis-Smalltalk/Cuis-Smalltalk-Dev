@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8113] on 30 July 2026 at 2:14:56 pm'!
 'Description Initial version'!
-!provides: 'StreamExtensionsTests' '1.0.0'!
+!provides: 'StreamExtensionsTests' '1.1.0'!
 !requires: 'StreamExtensions' '1.0.0' '1.*.*'!
 SystemOrganization addCategory: 'StreamExtensionsTests'!
 
@@ -26,7 +26,7 @@ WriteStreamExtensionsTest class
 	instanceVariableNames: ''!
 
 
-!TranscriptExtensionsTest commentStamp: '<historical>' prior: 0!
+!TranscriptExtensionsTest commentStamp: '<historical>'!
 Tests cases for Stream messages: 
 
 nextPutAll: when:
@@ -36,7 +36,7 @@ print: when:.
 Made at Cuis Sprint #1
 !
 
-!WriteStreamExtensionsTest commentStamp: '<historical>' prior: 0!
+!WriteStreamExtensionsTest commentStamp: '<historical>'!
 Tests cases for Stream messages: 
 
 nextPutAll: when:

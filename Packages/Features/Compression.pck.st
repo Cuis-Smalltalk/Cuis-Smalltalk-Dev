@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8200] on 17 September 2026 at 2:25:31 pm'!
 'Description '!
-!provides: 'Compression' '1.46.0'!
+!provides: 'Compression' '1.47.0'!
 SystemOrganization addCategory: #'Compression-System'!
 SystemOrganization addCategory: #'Compression-Archives'!
 
@@ -256,18 +256,18 @@ CRCError class
 	instanceVariableNames: ''!
 
 
-!Archive commentStamp: '<historical>' prior: 0!
+!Archive commentStamp: '<historical>'!
 This is the abstract superclass for file archives. Archives can be read from or written to files, and contain members that represent files and directories.!
 
-!ZipArchive commentStamp: '<historical>' prior: 0!
+!ZipArchive commentStamp: '<historical>'!
 A ZipArchive represents an archive that is read and/or written using the PKZIP file format.
 
 ZipArchive instances know how to read and write such archives; their members are subinstances of ZipArchiveMember.!
 
-!ArchiveMember commentStamp: '<historical>' prior: 0!
+!ArchiveMember commentStamp: '<historical>'!
 This is the abstract superclass for archive members, which are files or directories stored in archives.!
 
-!ZipArchiveMember commentStamp: '<historical>' prior: 0!
+!ZipArchiveMember commentStamp: '<historical>'!
 Subinstances of me are members in a ZipArchive.
 They represent different data sources:
 	* ZipDirectoryMember -- a directory to be added to a zip file
@@ -278,25 +278,25 @@ They represent different data sources:
 They can write their data to another stream either copying, compressing,
 or decompressing as desired.!
 
-!ZipFileMember commentStamp: '<historical>' prior: 0!
+!ZipFileMember commentStamp: '<historical>'!
 ZipNewFileMember instances are used to represent files that have been read from a ZipArchive.
 Their data stays in the file on disk, so the original Zip file cannot be directly overwritten.!
 
-!ZipDirectoryMember commentStamp: '<historical>' prior: 0!
+!ZipDirectoryMember commentStamp: '<historical>'!
 ZipFileMember instances represent directories inside ZipArchives.
 They don't do much other than hold names and permissions (and extra fields).
 
 You can add files in subdirectories to a ZipArchive without using any ZipDirectoryMembers.!
 
-!ZipNewFileMember commentStamp: '<historical>' prior: 0!
+!ZipNewFileMember commentStamp: '<historical>'!
 ZipNewFileMember instances are used to represent files that are going to be written to a ZipArchive.
 Their data comes from external file streams.!
 
-!ZipStringMember commentStamp: '<historical>' prior: 0!
+!ZipStringMember commentStamp: '<historical>'!
 ZipStringMember instances are used to represent files that are going to be written to a ZipArchive.
 Their data comes from in-image strings or ByteArrays, though.!
 
-!GZipSurrogateStream commentStamp: 'jmv 6/17/2015 11:47' prior: 0!
+!GZipSurrogateStream commentStamp: 'jmv 6/17/2015 11:47'!
 A pseudo stream that allows SmartRefStream to write directly to a gzipped file. There are some peculiarities of the project exporting process that require:
 
 1. We ignore #close since the file is closed and may be reopened to continue writing. We implement #reallyClose for when we know that all writing is over.
@@ -313,7 +313,7 @@ fileStream nextPutAll: wa.
 fileStream reallyClose.
 !
 
-!ZipEncoderNode commentStamp: '<historical>' prior: 0!
+!ZipEncoderNode commentStamp: '<historical>'!
 ZipEncoderNode represents a node in a huffman tree for encoding ZipStreams.
 
 Instance variables:
@@ -327,7 +327,7 @@ Instance variables:
 	right		<ZipEncoderNode>		- Second child of this node
 !
 
-!ZipEncoderTree commentStamp: '<historical>' prior: 0!
+!ZipEncoderTree commentStamp: '<historical>'!
 ZipEncoderTree represents a huffman tree for encoding ZipStreams.
 
 Instance variables:
@@ -335,7 +335,7 @@ Instance variables:
 	codes		<WordArray>	 - Codes for each value
 	maxCode		<Integer>	- Maximum value with non-zero frequency!
 
-!InflateStream commentStamp: '<historical>' prior: 0!
+!InflateStream commentStamp: '<historical>'!
 This class implements the Inflate decompression algorithm as defined by RFC1951 and used in PKZip, GZip and ZLib (and many, many more). It is a variant of the LZ77 compression algorithm described in
 
 [LZ77] Ziv J., Lempel A., "A Universal Algorithm for Sequential Data Compression", IEEE Transactions on Information Theory", Vol. 23, No. 3, pp. 337-343.
@@ -361,7 +361,7 @@ The huffman tree used for decoding literal, distance and length codes in the inf
 	^value
 !
 
-!FastInflateStream commentStamp: '<historical>' prior: 0!
+!FastInflateStream commentStamp: '<historical>'!
 This class adds the following optimizations to the basic Inflate decompression:
 
 a) Bit reversed access
@@ -373,7 +373,7 @@ Rather than looking up the meaning for each code during decompression of blocks 
 c) Precomputed huffman tables for fixed blocks
 So we don't have to compute the huffman tables from scratch. The precomputed tables are not in our superclass to avoid double storage (and my superclass is more intended for documentation anyways).!
 
-!ZipReadStream commentStamp: 'nk 3/7/2004 18:54' prior: 0!
+!ZipReadStream commentStamp: 'nk 3/7/2004 18:54'!
 ZipReadStream is intended for uncompressing the compressed contents of Zip archive members.
 
 Since Zip archive members keep their expected CRC value separately in Zip headers, this class does not attempt to read the CRC from its input stream.

@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8149] on 29 August 2026 at 6:52:29 pm'!
 'Description '!
-!provides: 'Tests-JSON' '1.8.0'!
+!provides: 'Tests-JSON' '1.9.0'!
 !requires: 'JSON' '1.24.0' '1.*.*'!
 SystemOrganization addCategory: #'Tests-JSON'!
 
@@ -26,7 +26,7 @@ JsonTests class
 	instanceVariableNames: ''!
 
 
-!JsonTests commentStamp: '<historical>' prior: 0!
+!JsonTests commentStamp: '<historical>'!
 I provide a number of test cases for class Json.!
 
 !JsonDummyTestObject methodsFor: 'as yet unclassified' stamp: 'tonyg 29/Nov/2005, 8:56:00 pm (UTC)'!

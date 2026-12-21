@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:40:50 pm'!
 'Description '!
-!provides: 'YAXO' '1.28.0'!
+!provides: 'YAXO' '1.29.0'!
 SystemOrganization addCategory: #YAXO!
 
 
@@ -245,10 +245,10 @@ XMLWriter class
 	instanceVariableNames: ''!
 
 
-!XMLDOMParser commentStamp: '<historical>' prior: 0!
+!XMLDOMParser commentStamp: '<historical>'!
 See class side for examples.!
 
-!XMLTokenizer commentStamp: '<historical>' prior: 0!
+!XMLTokenizer commentStamp: '<historical>'!
 XMLTokenizer
 
 bolot@cc.gatech.edu

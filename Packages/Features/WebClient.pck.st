@@ -3,7 +3,7 @@
 	- WebClient-Core-ul.100
 	- WebClient-Help-ar.10
 	- WebClient-Tests-topa.48'!
-!provides: 'WebClient' '1.39.0'!
+!provides: 'WebClient' '1.40.0'!
 !requires: 'Network-Kernel' '1.2.0' '1.*.*'!
 !requires: 'Identities-UUID' '1.7.0' '1.*.*'!
 !requires: 'Cryptography-DigitalSignatures' '1.7.0' '1.*.*'!
@@ -172,17 +172,17 @@ SqueakSSL class
 	instanceVariableNames: ''!
 
 
-!WebChunkedStream commentStamp: 'ar 1/31/2012 14:00' prior: 0!
+!WebChunkedStream commentStamp: 'ar 1/31/2012 14:00'!
 Can process chunked data.!
 
-!WebAuthRequired commentStamp: 'ar 2/10/2012 12:39' prior: 0!
+!WebAuthRequired commentStamp: 'ar 2/10/2012 12:39'!
 Exception signaled when authentication is required.!
 
-!SecureSocketStream commentStamp: 'ar 7/25/2010 14:19' prior: 0!
+!SecureSocketStream commentStamp: 'ar 7/25/2010 14:19'!
 A variant on SocketStream supporting SSL/TLS encryption via SqueakSSL.
 !
 
-!WebClient commentStamp: 'jmv 6/25/2017 22:23:28' prior: 0!
+!WebClient commentStamp: 'jmv 6/25/2017 22:23:28'!
 WebClient provides a simple yet complete HTTP client implementation.
 
 To retrieve the contents of a web page:
@@ -295,37 +295,37 @@ WebClient can either be supplied with specific credentials to be used or custom 
 Proxy authentication works the same way as authentication but operates on a different authentication context to allow different sets of credentials to work.
 !
 
-!WebCookie commentStamp: 'jmv 6/25/2017 19:47:45' prior: 0!
+!WebCookie commentStamp: 'jmv 6/25/2017 19:47:45'!
 WebCookie represents an http cookie for use by WebClient.!
 
-!WebMessage commentStamp: 'ar 2/23/2010 10:37' prior: 0!
+!WebMessage commentStamp: 'ar 2/23/2010 10:37'!
 A common base class for WebRequest and WebResponse.!
 
-!WebRequest commentStamp: 'ar 2/23/2010 10:38' prior: 0!
+!WebRequest commentStamp: 'ar 2/23/2010 10:38'!
 Represents an HTTP request for WebClient/WebServer.!
 
-!WebResponse commentStamp: 'ar 2/23/2010 10:39' prior: 0!
+!WebResponse commentStamp: 'ar 2/23/2010 10:39'!
 Represents an HTTP response for WebClient/WebServer.!
 
-!WebServer commentStamp: '<historical>' prior: 0!
+!WebServer commentStamp: '<historical>'!
 WebServer provides a simple yet complete HTTP server implementation.
 
 Example:
 (WebServer new listenOn: 8080) addService: '/hello' action: [ :req | req send200Response: 'Hello World!!']!
 
-!WebSocket commentStamp: '<historical>' prior: 0!
+!WebSocket commentStamp: '<historical>'!
 A wrapper object for the WebSocket API.!
 
-!WebSocket00 commentStamp: 'ar 7/8/2010 18:21' prior: 0!
+!WebSocket00 commentStamp: 'ar 7/8/2010 18:21'!
 A wrapper object for the WebSocket API.!
 
-!WebSocket07 commentStamp: '<historical>' prior: 0!
+!WebSocket07 commentStamp: '<historical>'!
 A wrapper object for the WebSocket API.!
 
-!WebUtils commentStamp: 'ar 2/23/2010 10:39' prior: 0!
+!WebUtils commentStamp: 'ar 2/23/2010 10:39'!
 WebUtils contains a number of utility methods used by WebClient/WebServer.!
 
-!SqueakSSL commentStamp: 'ar 7/16/2010 23:14' prior: 0!
+!SqueakSSL commentStamp: 'ar 7/16/2010 23:14'!
 SqueakSSL provides an interface to the platforms SSL/TLS facilities.
 !
 

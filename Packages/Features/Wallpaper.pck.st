@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:40:44 pm'!
 'Description '!
-!provides: 'Wallpaper' '1.5.0'!
+!provides: 'Wallpaper' '1.6.0'!
 !requires: 'Graphics-Files-Additional' '1.22.0' '1.*.*'!
 SystemOrganization addCategory: #Wallpaper!
 
@@ -16,7 +16,7 @@ WallpaperChanger class
 	instanceVariableNames: ''!
 
 
-!WallpaperChanger commentStamp: 'jmv 10/24/2020 16:54:40' prior: 0!
+Nothing more expected ->!WallpaperChanger commentStamp: 'jmv 10/24/2020 16:54:40'!
 Changes the wallpaper of a given WorldMorph.
 
 Example usage:

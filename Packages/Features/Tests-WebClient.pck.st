@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8149] on 29 August 2026 at 6:52:31 pm'!
 'Description '!
-!provides: 'Tests-WebClient' '1.5.0'!
+!provides: 'Tests-WebClient' '1.6.0'!
 !requires: 'WebClient' '1.19.0' '1.*.*'!
 SystemOrganization addCategory: #'Tests-WebClient'!
 
@@ -26,7 +26,7 @@ WebClientServerTest class
 	instanceVariableNames: ''!
 
 
-!WebClientServerTest commentStamp: 'ar 2/24/2010 00:13' prior: 0!
+!WebClientServerTest commentStamp: 'ar 2/24/2010 00:13'!
 Tests for both WebClient and WebServer.!
 
 !SqueakSSLTest methodsFor: 'setup' stamp: 'ar 31/Jul/2010, 12:00:00 am (UTC)'!

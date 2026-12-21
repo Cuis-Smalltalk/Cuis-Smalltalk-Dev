@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #7994] on 9 June 2026 at 5:28:47 pm'!
 'Description '!
-!provides: 'Complex' '1.10.0'!
+!provides: 'Complex' '1.11.0'!
 SystemOrganization addCategory: #Complex!
 
 
@@ -15,7 +15,7 @@ Complex class
 	instanceVariableNames: ''!
 
 
-!Complex commentStamp: 'mk 10/31/2003 22:19' prior: 0!
+!Complex commentStamp: 'mk 10/31/2003 22:19'!
 I represent a complex number.
 
 real			--	real part of the complex number

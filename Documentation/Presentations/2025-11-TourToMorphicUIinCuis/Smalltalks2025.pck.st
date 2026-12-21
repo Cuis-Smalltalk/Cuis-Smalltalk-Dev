@@ -17,7 +17,7 @@ Smalltalks2025PresentationSlide class
 	instanceVariableNames: ''!
 
 
-!Smalltalks2025PresentationSlide commentStamp: 'jmv 11/3/2025 16:52:59' prior: 0!
+!Smalltalks2025PresentationSlide commentStamp: 'jmv 11/3/2025 16:52:59'!
 "
 Feature require: 'Smalltalks2025'
 "

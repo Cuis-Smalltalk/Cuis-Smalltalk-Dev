@@ -1,6 +1,6 @@
 'From Cuis6.3 [latest update: #6221] on 7 February 2024 at 5:21:36 pm'!
 'Description Various code used in Squeak which is not in Cuis.'!
-!provides: 'SqueakCompatibility' '1.45.0'!
+!provides: 'SqueakCompatibility' '1.46.0'!
 !requires: 'Cuis-Base' '7.9.8257' '7.*.*'!
 SystemOrganization addCategory: #SqueakCompatibility!
 SystemOrganization addCategory: #'SqueakCompatibility-System-Files'!
@@ -377,16 +377,16 @@ UIManager class
 	instanceVariableNames: ''!
 
 
-!Model commentStamp: '<historical>' prior: 0!
+!Model commentStamp: '<historical>'!
 Compatibility. Prefer ActiveModel.!
 
-!MultiByteFileStream commentStamp: 'jmv 5/8/2015 15:03' prior: 0!
+!MultiByteFileStream commentStamp: 'jmv 5/8/2015 15:03'!
 Not really a MultiByteXXX. Accept #lineEndConvention and honor it, on Write. On Read, do no conversions.!
 
-!CrLfFileStream commentStamp: '<historical>' prior: 0!
+!CrLfFileStream commentStamp: '<historical>'!
 Do line ending conversion on write. By default, write files with host platform convention.!
 
-!FileStream commentStamp: '<historical>' prior: 0!
+!FileStream commentStamp: '<historical>'!
 I represent a Stream that accesses a FilePage from a File. One use for my instance is to access larger "virtual Strings" than can be stored contiguously in main memory. I restrict the objects stored and retrieved to be Integers or Characters. An end of file pointer terminates reading; it can be extended by writing past it, or the file can be explicitly truncated.
 	
 To use the file system for most applications, you typically create a FileStream. This is done by sending a message to a FileDirectory (file:, oldFile:, newFile:, rename:newName:) which creates a (sub)instance of me. Accesses to the file are then done via this instance.
@@ -395,7 +395,7 @@ To use the file system for most applications, you typically create a FileStream.
 
 Usually, the active class is StandardFileStream. But regardless of this, it is conventional to reference FileStream in code. This allows replacing StandardFileStream with something else (and not a real file in the host OS file system) if needed.!
 
-!StandardFileStream commentStamp: 'ul 12/6/2009 05:13' prior: 0!
+!StandardFileStream commentStamp: 'ul 12/6/2009 05:13'!
 Provides a simple, platform-independent, interface to a file system. The instance variable rwmode, inherited from class PositionableStream, here is used to hold a Boolean -- true means opened for read-write, false means opened for read-only.  2/12/1996 sw
 
 I implement a simple read buffering scheme with the variables defined in PositionableStream (which are unused in me otherwise) in the following way:
@@ -406,7 +406,7 @@ Read buffering is enabled with #enableReadBuffering, disabled with #disableReadB
 The read buffer is flushed (#flushReadBuffer) whenever a write attempt is made.
 The buffer state is valid if and only if collection is not nil and position < readLimit.!
 
-!FileDirectory commentStamp: '<historical>' prior: 0!
+!FileDirectory commentStamp: '<historical>'!
 A FileDirectory represents a folder or directory in the underlying platform's file system. It carries a fully-qualified path name for the directory it represents, and can enumerate the files and directories within that directory.
 
 A FileDirectory can be thought of as a Dictionary whose keys are the local names of files in that directory, and whose values are directory "entries". Each entry is an array of five items:
@@ -416,21 +416,21 @@ A FileDirectory can be thought of as a Dictionary whose keys are the local names
 The times are given in seconds, and can be converted to a time and date via Time>dateAndTimeFromSeconds:. See the comment in lookupEntry:... which provides primitive access to this information.
 !
 
-!DosFileDirectory commentStamp: '<historical>' prior: 0!
+!DosFileDirectory commentStamp: '<historical>'!
 I represent a DOS or Windows FileDirectory.
 !
 
-!UnixFileDirectory commentStamp: '<historical>' prior: 0!
+!UnixFileDirectory commentStamp: '<historical>'!
 I represent a Unix FileDirectory.
 !
 
-!SqDirectoryEntry commentStamp: '<historical>' prior: 0!
+!SqDirectoryEntry commentStamp: '<historical>'!
 an entry in a directory; a reference to either a file or a directory.!
 
-!DirectoryEntryDirectory commentStamp: '<historical>' prior: 0!
+!DirectoryEntryDirectory commentStamp: '<historical>'!
 an entry in a directory; a reference to a directory.!
 
-!DirectoryEntryFile commentStamp: '<historical>' prior: 0!
+!DirectoryEntryFile commentStamp: '<historical>'!
 an entry in a directory; a reference to a file.!
 
 !KlattResonatorIndices class methodsFor: 'pool initialization' stamp: 'ar 5/18/2003 20:17'!

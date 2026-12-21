@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #7998] on 15 June 2026 at 10:53:35 am'!
 'Description '!
-!provides: 'Gettext' '1.32.0'!
+!provides: 'Gettext' '1.33.0'!
 !requires: 'Locales' '1.12.0' '1.*.*'!
 SystemOrganization addCategory: #Gettext!
 
@@ -76,7 +76,7 @@ TranslatedReceiverFinder class
 	instanceVariableNames: ''!
 
 
-!GetTextExporter commentStamp: '' prior: 0!
+!GetTextExporter commentStamp: ''!
 Export translations to gettext format divided into categories.
 
 "Export gettext template files"
@@ -93,7 +93,7 @@ TextDomainManager registerClassCategory: 'Morphic-Books' domain: 'Book'.
 "Remove a class category"
 TextDomainManager unregisterClassCategory: 'Morphic-Books'.!
 
-!MOFile commentStamp: '' prior: 0!
+!MOFile commentStamp: ''!
 Wrapper for MO file of gettext.
 Known limitation:  
 	currently don't support prural form.
@@ -107,26 +107,26 @@ Implementation notes:
 	After that the translated string is converted on demand. 
 !
 
-!NaturalLanguageTranslator commentStamp: '<historical>' prior: 0!
+!NaturalLanguageTranslator commentStamp: '<historical>'!
 abstract class of natural language translator.
 Class side manages and holds loaded instances of concrete classes.
 
 To refresh translators:
 NaturalLanguageTranslator privateStartUp!
 
-!GetTextTranslator commentStamp: '' prior: 0!
+!GetTextTranslator commentStamp: ''!
 emulation of gettext runtime
 Known limitation:  
      currently don't support prural form.
 !
 
-!TextDomainInfo commentStamp: '' prior: 0!
+!TextDomainInfo commentStamp: ''!
 I hold criteria for deciding wheter a systemCategory belongs to domain. 
 - categoryPrefixes is collection of prefix of class category.
 - categories is for specifying fine grained criterion.
 !
 
-!TextDomainManager commentStamp: '<historical>' prior: 0!
+!TextDomainManager commentStamp: '<historical>'!
 I manages mapping from class category to textdomain (.mo files).
 
 Usage:
@@ -148,7 +148,7 @@ Class variables:
 
 !
 
-!TranslatedReceiverFinder commentStamp: '' prior: 0!
+!TranslatedReceiverFinder commentStamp: ''!
 I am a utility class of Gettext. Most uses are internal to Gettext.
 
 You can use me to browse all methods sending translation messages to non-string receivers:

@@ -1,6 +1,6 @@
 'From Cuis7.1 [latest update: #6669] on 2 September 2024 at 8:20:42 pm'!
 'Description '!
-!provides: 'Morphic-Deprecated' '1.6.0'!
+!provides: 'Morphic-Deprecated' '1.7.0'!
 SystemOrganization addCategory: #'Morphic-Deprecated'!
 
 
@@ -35,10 +35,10 @@ UpdatingStringMorph class
 	instanceVariableNames: ''!
 
 
-!RectangleLikeMorph commentStamp: '<historical>' prior: 0!
+!RectangleLikeMorph commentStamp: '<historical>'!
 Hierarchy for morphs that are rectangle like, and that occupy an area that can be specified as a Rectangle. This means that, besides being of rectangular shape, sides are aligned with local coordinate axes. Including rectangles with rounded corners and such. The idea is that the 'extent' ivar is all that's needed to establish our dimensions and shape. Subclasses can add things like 'roundedCornerRadious' or such.!
 
-!StringMorph commentStamp: '<historical>' prior: 0!
+!StringMorph commentStamp: '<historical>'!
 StringMorph is a "lightweight" Morph to display a String. It supports only a single font, color, and emphasis combination. For multiple text styles, use TextModelMorph.
 
 Structure:
@@ -48,7 +48,7 @@ emphasis 		SmallInteger	bitmask determining character attributes (underline, bol
 contents 		String 			The text that will be displayed. 
 !
 
-!UpdatingStringMorph commentStamp: 'jmv 1/5/2013 23:49' prior: 0!
+!UpdatingStringMorph commentStamp: 'jmv 1/5/2013 23:49'!
 UpdatingStringMorph new
      target: [self runningWorld activeHand morphPosition asString];
      getSelector: #value;

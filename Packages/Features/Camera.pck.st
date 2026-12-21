@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8014] on 23 June 2026 at 8:26:35 pm'!
 'Description Basic Webcam support'!
-!provides: 'Camera' '1.3.0'!
+!provides: 'Camera' '1.4.0'!
 SystemOrganization addCategory: 'Camera'!
 
 
@@ -25,7 +25,7 @@ CameraMorph class
 	instanceVariableNames: ''!
 
 
-!CameraInterface commentStamp: '<historical>' prior: 0!
+!CameraInterface commentStamp: '<historical>'!
 CameraInterface: Simple cross-platform webcam access interface adapted from MIT Scratch. Changes made so that different cameras can be tested when more than one is connected, and so that the interface is simpler and may be interrupt-driven.
 
 [| form |

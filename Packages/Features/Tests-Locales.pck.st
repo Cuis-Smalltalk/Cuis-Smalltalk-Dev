@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:40:34 pm'!
 'Description '!
-!provides: 'Tests-Locales' '1.2.0'!
+!provides: 'Tests-Locales' '1.3.0'!
 !requires: 'Locales' '1.12.0' '1.*.*'!
 !requires: 'Gettext' '1.30.0' '1.*.*'!
 SystemOrganization addCategory: #'Tests-Locales'!
@@ -57,19 +57,19 @@ NaturalLanguageTranslatorTest class
 	instanceVariableNames: ''!
 
 
-!RegisterableTranslatorMock commentStamp: '' prior: 0!
+!RegisterableTranslatorMock commentStamp: ''!
 I'm a mock object to mock a translator!
 
-!ISOLanguageDefinitionTest commentStamp: '' prior: 0!
+!ISOLanguageDefinitionTest commentStamp: ''!
 Unit tests on ISO language definitions!
 
-!LocaleIDTest commentStamp: '' prior: 0!
+!LocaleIDTest commentStamp: ''!
 A unit test class for class LocaleID!
 
-!LocaleTest commentStamp: '' prior: 0!
+!LocaleTest commentStamp: ''!
 A unit test class for class Locale!
 
-!NaturalLanguageTranslatorTest commentStamp: '' prior: 0!
+!NaturalLanguageTranslatorTest commentStamp: ''!
 Tests for NaturalLanguageTranslator!
 
 !RegisterableTranslatorMock methodsFor: 'initialization' stamp: ''!

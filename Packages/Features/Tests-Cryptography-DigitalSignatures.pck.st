@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:40:26 pm'!
 'Description '!
-!provides: 'Tests-Cryptography-DigitalSignatures' '1.0.0'!
+!provides: 'Tests-Cryptography-DigitalSignatures' '1.1.0'!
 !requires: 'Cryptography-DigitalSignatures' '1.14.0' '1.*.*'!
 SystemOrganization addCategory: #'Tests-Cryptography-DigitalSignatures'!
 
@@ -36,7 +36,7 @@ ThirtyTwoBitRegisterTest class
 	instanceVariableNames: ''!
 
 
-!SecureHashAlgorithmTest commentStamp: '<historical>' prior: 0!
+!SecureHashAlgorithmTest commentStamp: '<historical>'!
 This is the unit test for the class SecureHashAlgorithm. Unit tests are a good way to exercise the functionality of your system in a repeatable and automatic manner. They are therefore recommended if you plan to release anything. For more information, see: 
 	- http://www.c2.com/cgi/wiki?UnitTest
 	- http://minnow.cc.gatech.edu/squeak/1547

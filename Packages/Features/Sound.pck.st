@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7850] on 27 March 2026 at 3:10:58 pm'!
 'Description '!
-!provides: 'Sound' '1.36.0'!
+!provides: 'Sound' '1.37.0'!
 !requires: 'Compression' '1.0.0' '1.*.*'!
 SystemOrganization addCategory: #'Sound-Synthesis'!
 SystemOrganization addCategory: #'Sound-Scores'!
@@ -468,27 +468,27 @@ SoundSystem class
 	instanceVariableNames: ''!
 
 
-!SoundBuffer commentStamp: '<historical>' prior: 0!
+!SoundBuffer commentStamp: '<historical>'!
 SoundBuffers store 16 bit unsigned quantities.
 
 Array size must be even, as two vales are stored in each word.!
 
-!Sonogram commentStamp: '<historical>' prior: 0!
+!Sonogram commentStamp: '<historical>'!
 Sonograms are imageMorphs that will repeatedly plot arrays of values as black on white columns moving to the right in time and scrolling left as necessary.!
 
-!AbstractScoreEvent commentStamp: '<historical>' prior: 0!
+!AbstractScoreEvent commentStamp: '<historical>'!
 Abstract class for timed events in a MIDI score.
 !
 
-!NoteEvent commentStamp: '<historical>' prior: 0!
+!NoteEvent commentStamp: '<historical>'!
 Represents a note on or off event in a MIDI score.
 !
 
-!TempoEvent commentStamp: '<historical>' prior: 0!
+!TempoEvent commentStamp: '<historical>'!
 Represents a tempo change in a MIDI score.
 !
 
-!MIDIFileReader commentStamp: '<historical>' prior: 0!
+!MIDIFileReader commentStamp: '<historical>'!
 A reader for Standard 1.0 format MIDI files.
 MIDI File Types:
 	type 0 -- one multi-channel track
@@ -508,7 +508,7 @@ Instance variables:
 	activeEvents 	notes that have been turned on but not off
 !
 
-!MIDIInputParser commentStamp: '<historical>' prior: 0!
+!MIDIInputParser commentStamp: '<historical>'!
 I am a parser for a MIDI data stream. I support:
 
 	real-time MIDI recording,
@@ -519,10 +519,10 @@ I am a parser for a MIDI data stream. I support:
 Note: MIDI controllers such as pitch benders and breath controllers generate large volumes of data which consume processor time. In cases where this information is not of interest to the program using it, it is best to filter it out as soon as possible. I support various options for doing this filtering, including filtering by MIDI channel and/or by command type.
 !
 
-!MIDIScore commentStamp: '<historical>' prior: 0!
+!MIDIScore commentStamp: '<historical>'!
 A MIDIScore is a container for a number of MIDI tracks as well as an ambient track for such things as sounds, book page triggers and other related events.!
 
-!MIDISynth commentStamp: '<historical>' prior: 0!
+!MIDISynth commentStamp: '<historical>'!
 I implement a simple real-time MIDI synthesizer on platforms that support MIDI input. I work best on platforms that allow the sound buffer to be made very short--under 50 milliseconds is good and under 20 milliseconds is preferred (see below). The buffer size is changed by modifying the class initialization method of SoundPlayer and executing the do-it there to re-start the sound player.
 
 Each instance of me takes input from a single MIDI input port. Multiple instances of me can be used to handle multiple MIDI input ports. I distribute incoming commands among my sixteen MIDISynthChannel objects. Most of the interpretation of the MIDI commands is done by these channel objects. 
@@ -530,7 +530,7 @@ Each instance of me takes input from a single MIDI input port. Multiple instance
 Buffer size notes: At the moment, most fast PowerPC Macintosh computers can probably work with buffer sizes down to 50 milliseconds, and the Powerbook G3 works down to about 15 milliseconds. You will need to experiment to discover the minimum buffer size that does not result in clicking during sound output. (Hint: Be sure to turn off power cycling on your Powerbook. Other applications and extensions can steal cycles from Squeak, causing intermittent clicking. Experimentation may be necessary to find a configuration that works for you.)
 !
 
-!MIDISynthChannel commentStamp: '<historical>' prior: 0!
+!MIDISynthChannel commentStamp: '<historical>'!
 I implement one polyphonic channel of a 16-channel MIDI synthesizer. Many MIDI commands effect all the notes played on a particular channel, so I record the state for a single channel, including a list of notes currently playing.
 
 This initial implementation is extremely spartan, having just enough functionality to play notes. Things that are not implemented include:
@@ -543,30 +543,30 @@ This initial implementation is extremely spartan, having just enough functionali
   6. mono-mode
 !
 
-!SimpleMIDIPort commentStamp: '<historical>' prior: 0!
+!SimpleMIDIPort commentStamp: '<historical>'!
 This is a first cut at a simple MIDI output port.
 !
 
-!AIFFFileReader commentStamp: '<historical>' prior: 0!
+!AIFFFileReader commentStamp: '<historical>'!
 I am a parser for AIFF (audio interchange file format) files. I can read uncompressed 8-bit and 16-bit mono, stereo, or multichannel AIFF files. I read the marker information used by the TransferStation utility to mark the loop points in sounds extracted from commercial sampled-sound CD-ROMs.
 !
 
-!ScorePlayer commentStamp: '<historical>' prior: 0!
+!ScorePlayer commentStamp: '<historical>'!
 This is a real-time player for MIDI scores (i.e., scores read from MIDI files). Score can be played using either the internal sound synthesis or an external MIDI synthesizer on platforms that support MIDI output.
 !
 
-!UnloadedSound commentStamp: '<historical>' prior: 0!
+!UnloadedSound commentStamp: '<historical>'!
 Instances of me, which are really just FMSounds, are used placeholders for sounds that have been unloaded from this image but which may be re-loaded later.!
 
-!LoopedSampledSound commentStamp: '<historical>' prior: 0!
+!LoopedSampledSound commentStamp: '<historical>'!
 I respresent a sequence of sound samples, often used to record a single note played by a real instrument. I can be pitch-shifted up or down, and can include a looped portion to allow a sound to be sustained indefinitely.
 !
 
-!PluckedSound commentStamp: '<historical>' prior: 0!
+!PluckedSound commentStamp: '<historical>'!
 The Karplus-Strong plucked string algorithm: start with a buffer full of random noise and repeatedly play the contents of that buffer while averaging adjacent samples. High harmonics damp out more quickly, transfering their energy to lower ones. The length of the buffer corresponds to the length of the string. Fractional indexing is used to allow precise tuning; without this, the pitch would be rounded to the pitch corresponding to the nearest buffer size.
 !
 
-!QueueSound commentStamp: 'efc 1/2/2003 00:30' prior: 0!
+!QueueSound commentStamp: 'efc 1/2/2003 00:30'!
 I am a queue for sound - give me a bunch of sounds to play and I will play them one at a time in the order that they are received.
 
 Example:
@@ -592,18 +592,18 @@ You may want to keep track of the queue's position so that you can feed it at an
 
 !
 
-!StreamingMonoSound commentStamp: '<historical>' prior: 0!
+!StreamingMonoSound commentStamp: '<historical>'!
 I implement a streaming player for monophonic Sun (.au) and AIFF (.aif) audio files.
 Example of use:
 	(StreamingMonoSound onFileNamed: 'song.aif') play.
 !
 
-!CompressedSoundData commentStamp: '<historical>' prior: 0!
+!CompressedSoundData commentStamp: '<historical>'!
 Instances of this class hold the data resulting from compressing a sound.  Each carries a reference to the codec class that created it, so that it can reconstruct a sound similar to the original in response to the message asSound.
 
 In order to facilitate integration with existing sounds, a CompressedSoundData instance can masquerade as a sound by caching a copy of its original sound and delegating the essential sound-playing protocol to that cached copy.  It should probably be made a subclass of AbstractSound to complete the illusion.!
 
-!Envelope commentStamp: '<historical>' prior: 0!
+!Envelope commentStamp: '<historical>'!
 An envelope models a three-stage progression for a musical note: attack, sustain, decay. Envelopes can either return the envelope value at a given time or can update some target object using a client-specified message selector.
 
 The points instance variable holds an array of (time, value) points, where the times are in milliseconds. The points array must contain at least two points. The time coordinate of the first point must be zero and the time coordinates of subsequent points must be in ascending order, although the spacing between them is arbitrary. Envelope values between points are computed by linear interpolation.
@@ -617,29 +617,29 @@ The loopEndMSecs slot can be set in advance (as when playing a score) or dynamic
 For best results, amplitude envelopes should start and end with zero values. Otherwise, the sharp transient at the beginning or end of the note may cause audible clicks or static. For envelopes on other parameters, this may not be necessary.
 !
 
-!SampledInstrument commentStamp: '<historical>' prior: 0!
+!SampledInstrument commentStamp: '<historical>'!
 I represent a collection of individual notes at different pitches, volumes, and articulations. On request, I can select the best note to use for a given pitch, duration, and volume. I currently only support two volumes, loud and soft, and two articulations, normal and staccato, but I can easily be extended to include more. The main barrier to keeping more variations is simply the memory space (assuming my component notes are sampled sounds).
 !
 
-!SoundCodec commentStamp: '<historical>' prior: 0!
+!SoundCodec commentStamp: '<historical>'!
 I am an abstract class that describes the protocol for sound codecs. Each codec (the name stems from "COder/DECoder") describes a particular algorithm for compressing and decompressing sound data. Most sound codecs are called 'lossy' because they lose information; the decompressed sound data is not exactly the same as the original data.
 !
 
-!ADPCMCodec commentStamp: '<historical>' prior: 0!
+!ADPCMCodec commentStamp: '<historical>'!
 This is a simple ADPCM (adapative delta pulse code modulation) codec. This is a general audio codec that compresses speech, music, or sound effects equally well, and works at any sampling rate (i.e., it contains no frequency-sensitive filters). It compresses 16-bit sample data down to 5, 4, 3, or 2 bits per sample, with lower fidelity and increased noise at the lowest bit rates. Although it does not deliver state-of-the-art compressions, the algorithm is small, simple, and extremely fast, since the encode/decode primitives have been translated into C primitives.
 
 This codec will also encode and decode all Flash .swf file compressed sound formats, both mono and stereo. (Note: stereo Flash compression is not yet implemented, but stereo decompression works.)
 !
 
-!MuLawCodec commentStamp: '<historical>' prior: 0!
+!MuLawCodec commentStamp: '<historical>'!
 I represent a mu-law (u-law) codec. I compress sound data by a factor of 2:1 by encoding the most significant 12 bits of each 16-bit sample as a signed, exponentially encoded byte. The idea is to use more resolution for smaller lower sample values. This encoding was developed for the North American phone system and a variant of it, a-law, is a European phone standard. It is a popular sound encoding on Unix platforms (.au files).
 !
 
-!SoundInputStream commentStamp: '<historical>' prior: 0!
+!SoundInputStream commentStamp: '<historical>'!
 This subclass of SoundRecorder supports real-time processing of incoming sound data. The sound input process queues raw sound buffers, allowing them to be read and processed by the client as they become available. A semaphore is used to synchronize between the record process and the client process. Since sound data is buffered, the client process may lag behind the input process without losing data.
 !
 
-!Beeper commentStamp: 'gk 2/26/2004 22:44' prior: 0!
+!Beeper commentStamp: 'gk 2/26/2004 22:44'!
 Beeper provides simple audio (or in some other way) feedback to the user.
 
 The recommended use is "Beeper beep" to give the user the equivalence of a beep. If you want to force the beep to use the primitive in the VM for beeping, then use "Beeper beepPrimitive". In either case, if sounds are disabled there will be no beep.
@@ -657,7 +657,7 @@ This way we can register instances of AbstractSound as playable entities, for ex
 
 Then "Beeper beep" will play the coffeeCup sound.!
 
-!SoundSystem commentStamp: '<historical>' prior: 0!
+!SoundSystem commentStamp: '<historical>' !
 This is the sound system. A sound system offers a small protocol for playing sounds and making beeps and works like a facade towards the rest of Squeak. A sound system is registered in the application registry SoundService and can be accessed by "SoundService default" like for example:
 
 SoundService default playSoundNamed: 'croak'

@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7780] on 25 December 2025 at 12:12:18 pm'!
 'Description '!
-!provides: 'JSON' '1.30.0'!
+!provides: 'JSON' '1.31.0'!
 SystemOrganization addCategory: #JSON!
 
 
@@ -35,10 +35,10 @@ JsonSyntaxError class
 	instanceVariableNames: ''!
 
 
-!Json commentStamp: '<historical>' prior: 0!
+!Json commentStamp: '<historical>'!
 This class reads and writes JSON format data - strings, numbers, boolean, nil, arrays and dictionaries. See http://www.json.org . It has been extended with syntax for invoking a prearranged list of constructors on read objects.!
 
-!JsonSyntaxError commentStamp: '<historical>' prior: 0!
+!JsonSyntaxError commentStamp: '<historical>'!
 Class Json signals instances of me when an input stream contains invalid JSON input.!
 
 !Json methodsFor: 'private' stamp: 'KenD 23/Nov/2022 15:10:58'!

@@ -5,7 +5,7 @@ For example SHA1, DSA.
 It was originally written for Squeak 4.5 and ported to Cuis with few changes by David Graham.
 
 License: MIT'!
-!provides: 'Cryptography-DigitalSignatures' '1.16.0'!
+!provides: 'Cryptography-DigitalSignatures' '1.17.0'!
 !requires: 'Sound' '1.3.0' '1.*.*'!
 SystemOrganization addCategory: #'Cryptography-DigitalSignatures'!
 
@@ -51,7 +51,7 @@ ThirtyTwoBitRegister class
 	instanceVariableNames: ''!
 
 
-!DigitalSignatureAlgorithm commentStamp: '<historical>' prior: 0!
+!DigitalSignatureAlgorithm commentStamp: '<historical>'!
 This class implements the Digital Signature Algorithm (DSA) of the U.S. government's "Digital Signature Standard" (DSS). The DSA algorithm was proposed in 1991 and became a standard in May 1994. The official description is available as a Federal Information Processing Standards Publication (FIPS PUB 186, May 19, 1994). A companion standard, the Secure Hash Standard, or SHS (FIPS PUB 180-1, April 17, 1995), describes a 160-bit message digest algorithm known as the Secure Hash Algorithm (SHA). This message digest is used to compute the document signature.
 
 Here's how to use it:
@@ -78,7 +78,7 @@ Many digital signature technologies are patented. DSA is also patented, but the 
 
 Most cryptography technology, including digital signature technology, requires an export license for it to be distributed outside the U.S. Recent legislation may have relaxed the export license requirements, but it would be prudent to check the current regulations before exporting this code.!
 
-!SecureHashAlgorithm commentStamp: '<historical>' prior: 0!
+!SecureHashAlgorithm commentStamp: '<historical>'!
 This class implements the Secure Hash Algorithm (SHA) described in the U.S. government's Secure Hash Standard (SHS). This standard is described in FIPS PUB 180-1, "SECURE HASH STANDARD", April 17, 1995.
 
 The Secure Hash Algorithm is also described on p. 442 of 'Applied Cryptography: Protocols, Algorithms, and Source Code in C' by Bruce Scheier, Wiley, 1996.
@@ -89,10 +89,10 @@ Implementation notes:
 The secure hash standard was created with 32-bit hardware in mind. All arithmetic in the hash computation must be done modulo 2^32. This implementation uses ThirtyTwoBitRegister objects to simulate hardware registers; this implementation is about six times faster than using LargePositiveIntegers (measured on a Macintosh G3 Powerbook). Implementing a primitive to process each 64-byte buffer would probably speed up the computation by a factor of 20 or more.
 !
 
-!SecureHashAlgorithm256 commentStamp: '<historical>' prior: 0!
+!SecureHashAlgorithm256 commentStamp: '<historical>'!
 Implements the SHA-256 hash algorithm as defined in https://tools.ietf.org/html/rfc6234!
 
-!ThirtyTwoBitRegister commentStamp: 'ul 4/13/2015 05:24' prior: 0!
+!ThirtyTwoBitRegister commentStamp: 'ul 4/13/2015 05:24'!
 I represent a 32-bit register. An instance of me can hold any non-negative integer in the range [0..(2^32 - 1)]. Operations are performed on my contents in place, like a hardware register, and results are always modulo 2^32. All operations avoid LargeInteger arithmetic as much as possible.
 
 I'm mainly used by the SecureHashAlgorithm class, but I can be used for implementing other algorithms designed for 32-bit arithmetic. For examble George Marsaglia's Xorshift PRNG from http://www.jstatsoft.org/v08/i14/paper :

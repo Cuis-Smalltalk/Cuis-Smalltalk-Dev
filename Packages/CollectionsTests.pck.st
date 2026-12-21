@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8218] on 24 September 2026 at 10:56:34 am'!
 'Description '!
-!provides: 'CollectionsTests' '1.2.0'!
+!provides: 'CollectionsTests' '1.3.0'!
 SystemOrganization addCategory: #CollectionsTests!
 SystemOrganization addCategory: #'CollectionsTests-Arrayed'!
 SystemOrganization addCategory: #'CollectionsTests-Streams'!
@@ -177,7 +177,7 @@ WriteStreamTest class
 	instanceVariableNames: ''!
 
 
-!WriteStreamTest commentStamp: '<historical>' prior: 0!
+!WriteStreamTest commentStamp: '<historical>'!
 Tests cases for Stream messages: 
 
 nextPutAll: when:

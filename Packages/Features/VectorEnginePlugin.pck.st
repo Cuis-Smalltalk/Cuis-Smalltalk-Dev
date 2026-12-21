@@ -1,7 +1,7 @@
 'From Cuis7.9 [latest update: #9996] on 21 August 2026 at 5:21:33 pm'!
 'Description Version 1.36 of VectorEnginePlugin.pck.st is equivalent to VectorEnginePlugin-jmv.26.mcz at squeaksource.com/VectorEnginePlugin.html
 '!
-!provides: 'VectorEnginePlugin' '1.37.0'!
+!provides: 'VectorEnginePlugin' '1.38.0'!
 !requires: 'VMMaker' '1.7.0' '1.*.*'!
 SystemOrganization addCategory: #VectorEnginePlugin!
 
@@ -27,7 +27,7 @@ VectorEnginePluginSimulator class
 	instanceVariableNames: ''!
 
 
-!VectorEnginePlugin commentStamp: 'jmv 3/25/2025 09:03' prior: 0!
+!VectorEnginePlugin commentStamp: 'jmv 3/25/2025 09:03'!
 Slang implementation of VectorGraphicsEngine. Based on https://www.researchgate.net/publication/267152327_Prefiltering_Antialiasing_for_General_Vector_Graphics
 !
 

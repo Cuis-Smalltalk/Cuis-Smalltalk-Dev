@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:39:08 pm'!
 'Description '!
-!provides: 'Locales' '1.14.0'!
+!provides: 'Locales' '1.15.0'!
 SystemOrganization addCategory: #Locales!
 
 
@@ -35,12 +35,12 @@ LocaleID class
 	instanceVariableNames: ''!
 
 
-!ISOLanguageDefinition commentStamp: '' prior: 0!
+!ISOLanguageDefinition commentStamp: ''!
 The language definitions from International Organization for Standardization.
 
 You can obtain the list of the all the ISOCountries and languages.!
 
-!Locale commentStamp: '<historical>' prior: 0!
+!Locale commentStamp: '<historical>'!
 Locale current
 Locale current isoLanguage
 Locale current isoCountry
@@ -55,7 +55,7 @@ http://www.w3.org/Protocols/rfc2616/rfc2616-sec3.html#sec3.10
 ISO 3166
 http://mitglied.lycos.de/buran/knowhow/codes/locales/!
 
-!LocaleID commentStamp: '' prior: 0!
+!LocaleID commentStamp: ''!
 The ID for localization!
 
 !ISOLanguageDefinition methodsFor: 'accessing' stamp: 'mir 1/Jul/2004 18:20:00'!
