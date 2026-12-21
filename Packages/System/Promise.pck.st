@@ -35,14 +35,26 @@ Promise class
 	instanceVariableNames: ''!
 
 
-!BrokenPromise commentStamp: 'tonyg 2/17/2017 13:53' prior: 0!
-I am signalled when, during a Promise>>wait, the promise is rejected.	promise:		the promise itself.!
+!BrokenPromise commentStamp: 'tonyg 2/17/2017 13:53'
+I am signalled when, during a Promise>>wait, the promise is rejected.
+	promise:		the promise itself.
+!
 
-!NullMutex commentStamp: 'fbs 5/17/2013 20:30' prior: 0!
-A Mutex is a light-weight MUTual EXclusion object being used when two or more processes need to access a shared resource concurrently. A Mutex grants ownership to a single process and will suspend any other process trying to aquire the mutex while in use. Waiting processes are granted access to the mutex in the order the access was requested.This Mutex DOES NOT mutually exclude anything. It just implements the same protocol.!
+!NullMutex commentStamp: 'fbs 5/17/2013 20:30'!
+A Mutex is a light-weight MUTual EXclusion object being used when two or more processes need to access a shared resource concurrently. A Mutex grants ownership to a single process and will suspend any other process trying to aquire the mutex while in use. Waiting processes are granted access to the mutex in the order the access was requested.
 
-!Promise commentStamp: 'tonyg 1/31/2018 23:34' prior: 0!
-I represent the result of an asynchronous message.  Once the message is processed, I will be resolved to a value.  I am typically instantiated by invocations of #futureSend:at:args: (and not by #futureDo:atArgs:).See class-comment of FutureNode.I also implement the Promises/A+ Javascript specification. This allows you to chain my instances to perform arbitrarily complex asynchronous tasks with error handling baked in.A Promise may be in one of three possible states: #pending, #fulfilled or #rejected. A Promise may move from #pending -> #fulfilled (by way of the resolveWith: message), or from #pending -> #rejected (by way of rejectWith:). No other state changes may occur.Once #fulfilled or #rejected, a Promise's value must not change. In keeping with the major Javascript Promise implementations' interpretations of this, calls to resolveWith: or rejectWith: when a Promise is in #fulfilled or #rejected state are simply ignored - an error is not signalled. (See test cases PromiseTest testFirstResolutionWins, testCannotRejectFulfilledPromise and testCannotResolveaRejectedPromise.)!
+This Mutex DOES NOT mutually exclude anything. It just implements the same protocol.!
+
+!Promise commentStamp: 'tonyg 1/31/2018 23:34'!
+I represent the result of an asynchronous message.  Once the message is processed, I will be resolved to a value.  I am typically instantiated by invocations of #futureSend:at:args: (and not by #futureDo:atArgs:).
+
+See class-comment of FutureNode.
+
+I also implement the Promises/A+ Javascript specification. This allows you to chain my instances to perform arbitrarily complex asynchronous tasks with error handling baked in.
+
+A Promise may be in one of three possible states: #pending, #fulfilled or #rejected. A Promise may move from #pending -> #fulfilled (by way of the resolveWith: message), or from #pending -> #rejected (by way of rejectWith:). No other state changes may occur.
+
+Once #fulfilled or #rejected, a Promise's value must not change. In keeping with the major Javascript Promise implementations' interpretations of this, calls to resolveWith: or rejectWith: when a Promise is in #fulfilled or #rejected state are simply ignored - an error is not signalled. (See test cases PromiseTest testFirstResolutionWins, testCannotRejectFulfilledPromise and testCannotResolveaRejectedPromise.)!
 
 !BrokenPromise methodsFor: 'as yet unclassified' stamp: 'tonyg 17/Feb/2017 13:52:00'!
 defaultAction

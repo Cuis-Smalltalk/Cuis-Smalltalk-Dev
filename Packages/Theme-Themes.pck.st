@@ -115,7 +115,7 @@ ThemeCustomizerWindow class
 	instanceVariableNames: ''!
 
 
-!ClassicTheme commentStamp: 'cbr 4/22/2011 12:07' prior: 0!
+!ClassicTheme commentStamp: 'cbr 4/22/2011 12:07'!
 This is the theme from Cuis 2.9.
 
 
@@ -124,26 +124,26 @@ Some of the icons in this theme were originally created with:
 	Clipboard default storeObject:
 	 	((PNGReadWriter bytesFor: (Form fromFileNamed: 'appearanceIcon.png')) asString base64Encoded)!
 
-!DarkBlueTheme commentStamp: '<historical>' prior: 0!
+!DarkBlueTheme commentStamp: '<historical>'!
 A nice deep blue theme.!
 
-!DarkColorTheme commentStamp: 'jmv 11/18/2010 13:15' prior: 0!
+!DarkColorTheme commentStamp: 'jmv 11/18/2010 13:15'!
 Most colors are the based on ColorTheme:
 	baseColor adjustSaturation: -0.1 brightness: -0.7!
 
-!HighContrastBlackTheme commentStamp: '<historical>' prior: 0!
+!HighContrastBlackTheme commentStamp: '<historical>'!
 A very dark, high contrast theme.!
 
-!HighContrastWhiteTheme commentStamp: '<historical>' prior: 0!
+!HighContrastWhiteTheme commentStamp: '<historical>'!
 Bright white theme: good for subclassing.!
 
-!LightBluetheme commentStamp: '<historical>' prior: 0!
+!LightBluetheme commentStamp: '<historical>'!
 A nice deep blue theme.!
 
-!LightGrayTheme commentStamp: '<historical>' prior: 0!
+!LightGrayTheme commentStamp: '<historical>'!
 A light gray theme. Easy on those who are used to using gray operating systems and such.!
 
-!LightTheme commentStamp: '<historical>' prior: 0!
+!LightTheme commentStamp: '<historical>'!
 A very gray theme. Easy on those who are used to using gray operating systems and such.!
 
 !ClassicTheme methodsFor: 'icons' stamp: 'cbr 16/May/2011 01:12:00'!

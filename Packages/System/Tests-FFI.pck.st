@@ -76,19 +76,19 @@ FFIPluginTests class
 	instanceVariableNames: ''!
 
 
-!FFITestLibrary commentStamp: 'ar 8/14/2006 23:06' prior: 0!
+!FFITestLibrary commentStamp: 'ar 8/14/2006 23:06'!
 ExternalLibrarty used in FFI tests!
 
-!FFITestBiggerStruct commentStamp: '<historical>' prior: 0!
+!FFITestBiggerStruct commentStamp: '<historical>'!
 Used in FFI unit test(s)!
 
-!FFITestPoint2 commentStamp: 'ar 8/14/2006 23:06' prior: 0!
+!FFITestPoint2 commentStamp: 'ar 8/14/2006 23:06'!
 A class used for testing structures as arguments for the FFI.!
 
-!FFITestPoint4 commentStamp: 'ar 8/14/2006 23:06' prior: 0!
+!FFITestPoint4 commentStamp: 'ar 8/14/2006 23:06'!
 A class used for testing structures as arguments for the FFI.!
 
-!FFIPluginTests commentStamp: '<historical>' prior: 0!
+!FFIPluginTests commentStamp: '<historical>'!
 SUnitized tests for the FFI (mostly the plugin side)!
 
 !FFITestLibrary methodsFor: 'primitives' stamp: 'jmv 6/Jan/2023 10:52:11'!

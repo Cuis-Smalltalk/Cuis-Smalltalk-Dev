@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7914] on 11 May 2026 at 3:08:40 pm'!
 'Description '!
-!provides: 'Goodies' '1.12.0'!
+!provides: 'Goodies' '1.13.0'!
 SystemOrganization addCategory: #'Goodies-AsyncFile'!
 SystemOrganization addCategory: #'Goodies-Collections'!
 SystemOrganization addCategory: #'Goodies-Tools-FileList'!
@@ -109,7 +109,7 @@ StandardFileMenu class
 	instanceVariableNames: ''!
 
 
-!ProtocolCatcher commentStamp: '<historical>' prior: 0!
+!ProtocolCatcher commentStamp: '<historical>'!
 Protocol catchers use #doesNotUnderstand: to detect the protocol actually used for classes under study. The subject of study is classes, not particular objects. And all instances of ProtocolCatcher work as a team. The captured protocols are stored in a class variable. In this way, you can do the following, anytime, without worrying of keeping track of each instance of ProtocolCatcher:
 
 "Standard way to change existing instances to catchers: As ivar realObject is initialized with self, after the #become: it points to the observed object, and it is the solely reference to it (at that moment!!)"
@@ -133,19 +133,19 @@ ProtocolCatcher protocolFor: ParagraphEditor
 
 Finally, this class also serves as an example on how to do a ProtocolCatcher. Sometimes, when replacing an existing class in the system, it is useful to know the actually used protocol. But it can also be useful to keep the forwarding mechanism available after the new class has been installed. This way it is easier to add behavior that is still missing.!
 
-!AsyncFile commentStamp: '<historical>' prior: 0!
+!AsyncFile commentStamp: '<historical>'!
 An asynchronous file allows simple file read and write operations to be performed in parallel with other processing. This is useful in multimedia applications that need to stream large amounts of sound or image data from or to a file while doing other work.
 !
 
-!Stopwatch commentStamp: '<historical>' prior: 0!
+!Stopwatch commentStamp: '<historical>'!
 A Stopwatch maintains a collection of timespans.!
 
-!ProtocolCatcher2 commentStamp: 'jmv 11/3/2008 14:49' prior: 0!
+!ProtocolCatcher2 commentStamp: 'jmv 11/3/2008 14:49'!
 See class comment in ProtocolCatcher.
 
 The only difference between ProtocolCatcher and ProtocolCatcher2 is that this is subclass of Object. This means it will not catch protocol inherited from Object. This is not usually a problem, and inspectors are more comfortable to use if the catcher is not that transparent.!
 
-!SkipList commentStamp: 'KLC 2/26/2004 12:04' prior: 0!
+!SkipList commentStamp: 'KLC 2/26/2004 12:04'!
 From "Skip Lists: A Probabilistic Alternative to Balanced Trees" by William Pugh ( http://epaperpress.com/sortsearch/download/skiplist.pdf ):
 
 "Skip lists are a data structure that can be used in place of balanced trees.  Skip lists use probabilistic balancing rather than strictly enforcing balancing and as a result the algorithms for insertion and deletion in skip lists are much simpler and significantly faster than equivalent algorithms for balanced trees."
@@ -156,16 +156,16 @@ The elements of the skip list must implement #< or you must provide a sort block
 
 !
 
-!IdentitySkipList commentStamp: '<historical>' prior: 0!
+!IdentitySkipList commentStamp: '<historical>'!
 Like a SkipList, except that elements are compared with #== instead of #= .
 
 See the comment of IdentitySet for more information.
 !
 
-!MappedCollection commentStamp: '<historical>' prior: 0!
+!MappedCollection commentStamp: '<historical>'!
 I represent an access mechanism for a sequencable collection re-ordering or filtering its elements.!
 
-!StandardFileMenu commentStamp: '<historical>' prior: 0!
+!StandardFileMenu commentStamp: '<historical>'!
 I represent a SelectionMenu which operates like a modal dialog to select a files ro directory, somewhat similar to the StandardFile dialogs in MacOS and Java Swing.
 
 Try for example, the following:

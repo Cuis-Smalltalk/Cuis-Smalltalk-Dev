@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7959] on 21 May 2026 at 5:18:57 pm'!
 'Description Alien provides the infrastructure for FFI Callbacks, implementing the Callback hierarchy and marshalling methods within it.'!
-!provides: 'Alien-Core' '1.4.0'!
+!provides: 'Alien-Core' '1.6.0'!
 !requires: 'WeakDictionaries' '1.1.0' '1.*.*'!
 SystemOrganization addCategory: #'Alien-Core'!
 
@@ -136,7 +136,7 @@ LibrarySymbolNotFoundError class
 	instanceVariableNames: ''!
 
 
-!Callback commentStamp: '<historical>' prior: 0!
+!Callback commentStamp: '<historical>'!
 Callbacks encapsulate callbacks from the outside world.  They allow Smalltalk blocks to be evaluated and answer their results to external (e.g. C) callees.  Callbacks are created with signature:block:, e.g.
 
 	cb := Callback
@@ -198,19 +198,19 @@ When a callback is instantiated, Callback introspects to find the marshalling me
 
 To pass back the result, a value is assigned into the struct via the accessor in the marshalling method and control returns to teh point where teh callback comes in, and this uses a primitive to return.  Inside the callbackContext is a jmpbuf from a setjmp.  The primitive longjmp's back to the entry point in the VM which extracts the result and the code for the kind of result and returns.  See Callback class>>invokeCallbackContext:!
 
-!CallbackForARM32 commentStamp: 'eem 6/17/2016 13:56' prior: 0!
+!CallbackForARM32 commentStamp: 'eem 6/17/2016 13:56'!
 A CallbackForARM32 is a callback for platforms with ARMv4/v5/v6/v7 processors using the System V ABI.!
 
-!CallbackForIA32 commentStamp: 'eem 6/17/2016 13:55' prior: 0!
+!CallbackForIA32 commentStamp: 'eem 6/17/2016 13:55'!
 A CallbackForIA32 is a callback for platforms with x86 processors using the System V ABI.!
 
-!CallbackForWin64X64 commentStamp: 'eem 6/17/2016 13:55' prior: 0!
+!CallbackForWin64X64 commentStamp: 'eem 6/17/2016 13:55'!
 A CallbackForWin64X64 is a callback for platforms with x64/x86_64 processors using the Win64 ABI.!
 
-!CallbackForX64 commentStamp: 'eem 6/17/2016 13:55' prior: 0!
+!CallbackForX64 commentStamp: 'eem 6/17/2016 13:55'!
 A CallbackForX64 is a callback for platforms with x64/x86_64 processors using the System V ABI.!
 
-!Alien commentStamp: '<historical>' prior: 0!
+!Alien commentStamp: '<historical>'!
 Copyright 2008 Cadence Design Systems, Inc.
    
    Licensed under the Apache License, Version 2.0 (the ''License''); you may not use this file except in compliance with the License.  You may obtain a copy of the License at  http://www.apache.org/licenses/LICENSE-2.0
@@ -230,7 +230,7 @@ LoadedLibraries <Dictionary of <String -> Alien>> - library name to library hand
 Class instance variables
 lifoCallbackSemaphore <Semaphore> - The lifoCallbackSemaphore queues callbacks which cannot return because they are not the most recent callback.  Callback return must be last-in-first-out (LIFO) to avoid scrambling the C stack.  See Alien class>>invokeCallbackContext:.!
 
-!AbstractVMCallbackContext commentStamp: '<historical>' prior: 0!
+!AbstractVMCallbackContext commentStamp: '<historical>'!
 A VMCallbackContext is an Alien for the VMCallbackContext (defined in the VMMaker package), a struct that maintains all the necessary context for a callback. The callback struct looks like the following, but the sizes and alignments of fields will vary, especially between 32 and 64 bit.  Subclasses provide the concrete details for particular platforms.
 
 typedef struct {
@@ -253,7 +253,7 @@ typedef struct {
 Instance Variables
 !
 
-!VMCallbackContext32 commentStamp: '<historical>' prior: 0!
+!VMCallbackContext32 commentStamp: '<historical>'!
 A VMCallbackContext32 is an Alien for the 32-bit version of VMCallbackContext (defined in the VMMaker package), a struct that maintains all the necessary context for a callback.
 
 typedef struct {
@@ -276,7 +276,7 @@ typedef struct {
 Instance Variables
 !
 
-!VMCallbackContext64 commentStamp: '<historical>' prior: 0!
+!VMCallbackContext64 commentStamp: '<historical>'!
 A VMCallbackContext64 is an Alien for the 64-bit version of VMCallbackContext (defined in the VMMaker package), a struct that maintains all the necessary context for a callback.
 
 typedef struct {
@@ -299,7 +299,7 @@ typedef struct {
 Instance Variables
 !
 
-!FFICallbackThunk commentStamp: '<historical>' prior: 0!
+!FFICallbackThunk commentStamp: '<historical>'!
 An instance of FFICallbackThunk is a reference to a machine-code thunk/trampoline that calls-back into the VM.  The reference can be passed to C code which can use it as a function pointer through which to call-back into Smalltalk.  The machine-code thunk/trampoline is different for each instance, hence its address is a unique key that can be used to associate the Smalltalk side of the call-back (e.g. a block) with the thunk.  Since thunks must be executable and most OSs do not provide default execute permission on memory returned by malloc we do not use malloc directly.  Instead we rely on a primitive to provide memory that is guaranteed to be executable.  The FFICallbackThunk class>>allocateExecutablePage primitive answers an Alien that references an executable piece of memory that is some (possiby unitary) multiple of the pagesize.  Class-side code then parcels out pieces of a page to individual thunks.  These pieces are recycled when thunks are reclaimed.  Since the first byte of a thunk is non-zero we can use it as a flag indicating if the piece is in use or not.
 
 See Callback for the higher-level construct that represents a Smalltalk block to be run in response to a callback.  Callbacks wrap instances of FFICallbackThunk and VMCallbackContext[32|64] instances that describe the stack layout and register contents for receiving callback arguments.
@@ -309,7 +309,7 @@ AccessProtect <Semaphore> critical section for ExecutablePages (de)allocation
 AllocatedThunks <AlienWeakTable of <FFICallbackThunk -> Integer>> - weak collection of thunks, used to return thunk storage to the executable page pool.
 ExecutablePages <Set of: Alien "executable page"> - collection of pages with execute permissions used to provide executable thunks!
 
-!LibrarySymbolNotFoundError commentStamp: 'TorstenBergmann 6/14/2019 21:47' prior: 0!
+!LibrarySymbolNotFoundError commentStamp: 'TorstenBergmann 6/14/2019 21:47'!
 A symbol within a library was not found, see Alien>>#primFindSymbol:!
 
 !Callback methodsFor: 'private' stamp: 'KenD 1/Aug/2022 16:05:00'!

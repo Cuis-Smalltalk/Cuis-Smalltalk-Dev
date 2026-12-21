@@ -55,20 +55,20 @@ WeakValueAssociation class
 	instanceVariableNames: ''!
 
 
-!WeakKeyDictionary commentStamp: '<historical>' prior: 0!
+!WeakKeyDictionary commentStamp: '<historical>'!
 I am a dictionary holding only weakly on my keys. This is a bit dangerous since at any time my keys can go away. Clients are responsible to register my instances by WeakArray such that the appropriate actions can be taken upon loss of any keys.
 !
 
-!WeakIdentityKeyDictionary commentStamp: '<historical>' prior: 0!
+!WeakIdentityKeyDictionary commentStamp: '<historical>'!
 This class represents an identity dictionary with weak keys.!
 
-!WeakValueDictionary commentStamp: '<historical>' prior: 0!
+!WeakValueDictionary commentStamp: '<historical>'!
 I am a dictionary holding only weakly on my values. Clients may expect to get a nil value for any object they request.!
 
-!WeakKeyAssociation commentStamp: '<historical>' prior: 0!
+!WeakKeyAssociation commentStamp: '<historical>'!
 I am an association holding only weakly on my key.!
 
-!WeakValueAssociation commentStamp: '<historical>' prior: 0!
+!WeakValueAssociation commentStamp: '<historical>'!
 I am a lookup key (acting like an association but) holding only weakly on my value.!
 
 !WeakKeyDictionary methodsFor: 'finalization' stamp: 'ar 21/Oct/2000 20:00:00'!

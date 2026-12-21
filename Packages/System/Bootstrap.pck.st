@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8311] on 3 November 2026 at 5:33:55 pm'!
 'Description '!
-!provides: 'Bootstrap' '1.51.0'!
+!provides: 'Bootstrap' '1.52.0'!
 !requires: 'SmalltalkLibraries' '1.0.0' '1.*.*'!
 SystemOrganization addCategory: #'Bootstrap-Smalltalk Image Builders'!
 SystemOrganization addCategory: #'Bootstrap-Foreign Objects'!
@@ -317,34 +317,34 @@ V3ImageBuilder class
 	instanceVariableNames: ''!
 
 
-!ForeignObject commentStamp: '<historical>' prior: 0!
+!ForeignObject commentStamp: '<historical>'!
 Foreign objects are representatives of actual objects we may want to include in a new Smalltalk image. Subclasses represent the different kind of classes that are possible.!
 
-!AllocatedForeignObject commentStamp: '<historical>' prior: 0!
+!AllocatedForeignObject commentStamp: '<historical>'!
 AllocatedForeignObjects represent objects that are allocated in the heap.!
 
-!ClassForeignObject commentStamp: '<historical>' prior: 0!
+!ClassForeignObject commentStamp: '<historical>'!
 representedObject is ClassSpec.
 We are  added to the ImageBuilder foreignObjects dictionary, with the ClassSpec as key. This is useful for building the class hierarchy. But we are added to the foreignObjects list.
 Any reference in a serialized object to a class must be handled specially.
 No references to any real Class. This means we don't depend on the representation used in the image we're running in. We just need to know how to create the class in the format required for the new image.!
 
-!CompiledMethodForeignObject commentStamp: '<historical>' prior: 0!
+!CompiledMethodForeignObject commentStamp: '<historical>'!
 representedObject is MethodSpec.
 We're not added to the ImageBuilder foreignObjects dictionary. But we are added to the foreignObjects list.
 Any reference in a serialized object to a compiled method must be handled specially.
 No references to any real CompiledMethod. This means we don't depend on the representation used in the image we're running in. We just need to know how to create method in the format required for the new image.!
 
-!LargeIntegerForeignObject commentStamp: '<historical>' prior: 0!
+!LargeIntegerForeignObject commentStamp: '<historical>'!
 Both for LargePositiveInteger and LargeNegativeInteger.!
 
-!MetaclassForeignObject commentStamp: '<historical>' prior: 0!
+!MetaclassForeignObject commentStamp: '<historical>'!
 representedObject is ClassSpec.
 We're not added to the ImageBuilder foreignObjects dictionary. But we are added to the foreignObjects list.
 Any reference in a serialized object to a metaclass must be handled specially.
 No references to any real Metaclass. This means we don't depend on the representation used in the image we're running in. We just need to know how to create the Metaclass in the format required for the new image.!
 
-!MethodDictionaryForeignObject commentStamp: '<historical>' prior: 0!
+!MethodDictionaryForeignObject commentStamp: '<historical>'!
 representedObject is nil.
 We're not added to the ImageBuilder foreignObjects dictionary. But we are added to the foreignObjects list.
 Any reference in a serialized object to a MethodDictionary must be handled specially and is most likely an error condition.
@@ -352,7 +352,7 @@ We do know all our MethodSpecs via their CompiledMethodForeignObjects.
 No references to any object in the running image. This means we don't depend on the representation used in the image we're running in. We just need to know how to create a MethodDictionary in the format required for the new image.
 Only when it is time to serialize ourselves in a new image, we gather all our methods and build suitable state for our new instance. This means that only at that moment we do #addForeignObjectFor: for the array.!
 
-!Spur32FreeListsForeignObject commentStamp: 'jmv 4/17/2024 20:42:30' prior: 0!
+!Spur32FreeListsForeignObject commentStamp: 'jmv 4/17/2024 20:42:30'!
 The Spur FreeLists object is pretty special. It is very much like a regular Smalltalk Array. But it is used by the VM to hold machine pointers, not oops. So, it is a numeric array, closer to ByteArray. Additionally, it is not visible from the Smalltalk side. So, it is not an instance of any class.
 
 There are two possible variants, for Spur64 and Spur32. It has a number of slots (64 or 32). Its format is 9 (64 bits indexable) or 10 (32 bits indexable). Hash is set to 0. ClassIndex is set to 19 or 18. These are not actual class indexes, they don't refer to any class!! See VMMaker SpurMemoryManager>>#sixtyFourBitLongsClassIndexPun and VMMaker SpurMemoryManager>>#thirtyTwoBitLongsClassIndexPun.
@@ -379,7 +379,7 @@ classIndex: 16r12=18 (VMMaker SpurMemoryManager>>#thirtyTwoBitLongsClassIndexPun
 siguen 32*4=128 bytes en cero. Despues viene el HiddenRoots, que es un objeto de mas de 255 slots!!
 (cuisSpur32ImageFirstBytes uint64At: 64+1+(8*6)+8+128 bigEndian: false) hex.!
 
-!Spur64FreeListsForeignObject commentStamp: 'jmv 4/17/2024 20:42:38' prior: 0!
+!Spur64FreeListsForeignObject commentStamp: 'jmv 4/17/2024 20:42:38'!
 The Spur FreeLists object is pretty special. It is very much like a regular Smalltalk Array. But it is used by the VM to hold machine pointers, not oops. So, it is a numeric array, closer to ByteArray. Additionally, it is not visible from the Smalltalk side. So, it is not an instance of any class.
 
 There are two possible variants, for Spur64 and Spur32. It has a number of slots (64 or 32). Its format is 9 (64 bits indexable) or 10 (32 bits indexable). Hash is set to 0. ClassIndex is set to 19 or 18. These are not actual class indexes, they don't refer to any class!! See VMMaker SpurMemoryManager>>#sixtyFourBitLongsClassIndexPun and VMMaker SpurMemoryManager>>#thirtyTwoBitLongsClassIndexPun.
@@ -406,7 +406,7 @@ classIndex: 16r12=18 (VMMaker SpurMemoryManager>>#thirtyTwoBitLongsClassIndexPun
 siguen 32*4=128 bytes en cero. Despues viene el HiddenRoots, que es un objeto de mas de 255 slots!!
 (cuisSpur32ImageFirstBytes uint64At: 64+1+(8*6)+8+128 bigEndian: false) hex.!
 
-!SpurPseudoArrayForeignObject commentStamp: 'jmv 4/17/2024 20:42:53' prior: 0!
+!SpurPseudoArrayForeignObject commentStamp: 'jmv 4/17/2024 20:42:53'!
 The Spur Class Table and Class Table Page objects ar pretty special. They are very much like a regular Smalltalk Array. But they are is not visible from the Smalltalk side. So, they are not an instance of any class. ClassIndex is set to 16, which is not a real class index and doesn't refer to any class.
 See VMMaker SpurMemoryManager>>#arrayClassIndexPun.
 
@@ -414,10 +414,10 @@ However, our representedObject is a regular Array, that holds the required infor
 
 The purpose of this class is to create correctly these objects in a new Spur image.!
 
-!ImmediateForeignObject commentStamp: '<historical>' prior: 0!
+!ImmediateForeignObject commentStamp: '<historical>'!
 ImmediateForeignObjects represent objects that don't need to be created in the heap, as all the information required is encoded in the Oop.!
 
-!ImageBuilder commentStamp: '<historical>' prior: 0!
+!ImageBuilder commentStamp: '<historical>'!
 My sub instances can build new image files, from a set of Foreign Objects.
 
 Cuis image files are usually Little Endian Spur64, but could also be big endian. Images intended for 32 bit systems and VMs are in Spur32 format.
@@ -428,16 +428,16 @@ ImageBuilder could be extended to support other image formats, if a suitable VM 
 - firstForeignObject: the start of the linked list of ForeignObjects (they have an ivar for next in list).
 - lastForeignObject: handy when adding new ones to the list.!
 
-!SpurImageBuilder commentStamp: '<historical>' prior: 0!
+!SpurImageBuilder commentStamp: '<historical>'!
 My sub instances can build new image files, in one of the Spur format variants, from a set of Foreign Objects.!
 
-!Spur32ImageBuilder commentStamp: '<historical>' prior: 0!
+!Spur32ImageBuilder commentStamp: '<historical>'!
 My instances can save 32 bit Spur images.!
 
-!Spur64ImageBuilder commentStamp: '<historical>' prior: 0!
+!Spur64ImageBuilder commentStamp: '<historical>'!
 My instances can save 64 bit Spur images.!
 
-!V3ImageBuilder commentStamp: '<historical>' prior: 0!
+!V3ImageBuilder commentStamp: '<historical>'!
 My instances can build new image files, in the V3 (a.k.a. pre-Spur) image format, from a set of Foreign Objects.
 
 The V3 image format is no longer used for Cuis. This class is not currently being developed and could be removed in the future.!

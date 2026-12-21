@@ -1,6 +1,6 @@
 'From Cuis7.7 [latest update: #7779] on 23 December 2025 at 4:39:01 pm'!
 'Description '!
-!provides: 'Graphics-Files-Additional' '1.30.0'!
+!provides: 'Graphics-Files-Additional' '1.31.0'!
 !requires: 'Compression' '1.0.0' '1.*.*'!
 SystemOrganization addCategory: #'Graphics-Files-Additional'!
 
@@ -76,13 +76,13 @@ TIFFStructure class
 	instanceVariableNames: ''!
 
 
-!PNGReadWriter commentStamp: '<historical>' prior: 0!
+!PNGReadWriter commentStamp: '<historical>'!
 I am a subclass of ImageReadWriter that decodes Portable Network Graphics
 (PNG) images.
 
 Submitted by Duane Maxwell!
 
-!TIFFReadWriter commentStamp: 'mrm 7/27/2001 21:56' prior: 0!
+!TIFFReadWriter commentStamp: 'mrm 7/27/2001 21:56'!
 For translating Forms to and from the TIFF file format. 
 By Martin McClure
 
@@ -112,7 +112,7 @@ Some features not yet implemented that would be reasonable for this class:
 
 I've tried to make it reasonably easy for anyone who wants to add more of the missing features by breaking the design down into simple little chunks. The chief components are TIFFStream, which wraps a PositionableStream and translates the endian-ness of the stream, TIFFStructure and all its associated classes, which mirror the logical structure of the TIFF file, and TIFFReader (and future TIFFWriter) which interprets the structure of a TIFF and generates the appropriate Form.!
 
-!TIFFField commentStamp: 'mrm 7/28/2001 15:55' prior: 0!
+!TIFFField commentStamp: 'mrm 7/28/2001 15:55'!
 I represent a TIFF field, or tag-value pair. I'm part of a TIFFImageFileDirectory.
 By Martin McClure
 
@@ -130,7 +130,7 @@ SingleValuedTagSymbols		Set -- contains the tag symbols of the fields types that
 
 DefaultFields				Dictionary -- maps tag symbols to the default field with that tag. Only maps tag symbols for which the TIFF spec defines a default.!
 
-!TIFFImageFileDirectory commentStamp: 'mrm 7/28/2001 13:12' prior: 0!
+!TIFFImageFileDirectory commentStamp: 'mrm 7/28/2001 13:12'!
 Mirrors the structure of a TIFF file's Image File Directory. Can be created by parsing itself from a TIFFStream or can (future) write itself to a TIFFStream.
 By Martin McClure
 
@@ -139,7 +139,7 @@ Structure:
  
 See TIFFStructure for more information about where I fit.!
 
-!TIFFReader commentStamp: 'mrm 7/27/2001 22:05' prior: 0!
+!TIFFReader commentStamp: 'mrm 7/27/2001 22:05'!
 I parse a TIFF file and produce a Form. I usually am created and used by a TIFFReadWriter.
 By Martin McClure
 
@@ -149,7 +149,7 @@ Structure:
 
 !
 
-!TIFFStream commentStamp: '<historical>' prior: 0!
+!TIFFStream commentStamp: '<historical>'!
 Wraps a PositionableStream. Allows access to TIFF simple multi-byte types, remembering whether this TIFF is big-endian or little-endian.
 By Martin McClure
 
@@ -160,7 +160,7 @@ Structure:
 
 Only implements enough Stream protocol to let TIFFReadWriter and its cohorts to do their job.!
 
-!TIFFStructure commentStamp: 'mrm 7/27/2001 21:42' prior: 0!
+!TIFFStructure commentStamp: 'mrm 7/27/2001 21:42'!
 I mirror the logical structure of a TIFF file, including its directories and fields but not its pixel data. I can parse a TIFFStream or (future) write to a TIFFStream. I'm not too smart about what my structure means, I leave that interpretation to TIFFImage.
 By Martin McClure
 

@@ -155,43 +155,43 @@ SocketStream class
 	instanceVariableNames: ''!
 
 
-!SocketAddress commentStamp: '<historical>' prior: 0!
+!SocketAddress commentStamp: '<historical>'!
 I represent a socket (network) address consisting of a host internet address and a port number.  My contents are opaque and cannot be interpreted directly.  See the accessing protocol for methods that retrieve the information I contain.!
 
-!InvalidSocketStatusException commentStamp: '<historical>' prior: 0!
+!InvalidSocketStatusException commentStamp: '<historical>'!
 Signals if an operation on a Socket found it in a state invalid for that operation.!
 
-!NetworkError commentStamp: 'mir 5/12/2003 18:12' prior: 0!
+!NetworkError commentStamp: 'mir 5/12/2003 18:12'!
 Abstract super class for all network related exceptions.!
 
-!ConnectionClosed commentStamp: '<historical>' prior: 0!
+!ConnectionClosed commentStamp: '<historical>'!
 Signals a prematurely closed connection.!
 
-!ConnectionRefused commentStamp: 'mir 5/12/2003 18:14' prior: 0!
+!ConnectionRefused commentStamp: 'mir 5/12/2003 18:14'!
 Signals that a connection to the specified host and port was refused.
 
 	host		host which refused the connection
 	port		prot to which the connection was refused
 !
 
-!ConnectionTimedOut commentStamp: '<historical>' prior: 0!
+!ConnectionTimedOut commentStamp: '<historical>'!
 Signals that a connection attempt timed out.!
 
-!NameLookupFailure commentStamp: 'mir 5/12/2003 18:16' prior: 0!
+!NameLookupFailure commentStamp: 'mir 5/12/2003 18:16'!
 Signals that a name lookup operation failed.
 
 	hostName	hostName for which the name loopup failed
 !
 
-!NoNetworkError commentStamp: '<historical>' prior: 0!
+!NoNetworkError commentStamp: '<historical>'!
 Signals that no network was found. This could happen, e.g., on dial-up connection when no connection was established when Squeak tried to access it.!
 
-!ConnectionQueue commentStamp: '<historical>' prior: 0!
+!ConnectionQueue commentStamp: '<historical>'!
 A ConnectionQueue listens on a given port number and collects a queue of client connections. In order to handle state changes quickly, a ConnectionQueue has its own process that: (a) tries to keep a socket listening on the port whenever the queue isn't already full of connections and (b) prunes stale connections out of the queue to make room for fresh ones.
 
 The portNumber can be initialized to a collection, in which case all ports will be probed to create a listening socket. Once successfull, the portNumber is set to the chosen port.!
 
-!ExternalObjectTable commentStamp: 'ul 10/27/2014 16:26' prior: 0!
+!ExternalObjectTable commentStamp: 'ul 10/27/2014 16:26'!
 I'm an enhanced version of JMM's ExternalSemaphoreTable.
 I'm responsible for maintaining the externalObjectsArray, which can be found at slot 39 of Smalltalk specialObjectsArray. Manipulating the array directly is highly discouraged.
 
@@ -207,7 +207,7 @@ To ensure fast access, I keep track of the indexes of the external objects in th
 To ensure fast insertion, I keep track of the free slots of the externalObjectsArray in the freeSlotIndexes OrderedCollection. The access pattern is LIFO to avoid unnecessary growth and reordering of the OrderedCollection.
 I can grow the externalObjectsArray (see #ensureFreeSlot), but I never shrink it.!
 
-!NetNameResolver commentStamp: '<historical>' prior: 0!
+!NetNameResolver commentStamp: '<historical>'!
 This class implements TCP/IP style network name lookup and translation facilities.
 
 Attempt to keep track of whether there is a network available.
@@ -215,12 +215,12 @@ HaveNetwork	true if last attempt to contact the network was successful.
 LastContact		Time of that contact (totalSeconds).
 haveNetwork	returns true, false, or #expired.  True means there was contact in the last 30 minutes.  False means contact failed or was false last time we asked.  Get out of false state by making contact with a server in some way (FileList or updates).!
 
-!Socket commentStamp: 'gk 12/13/2005 00:43' prior: 0!
+!Socket commentStamp: 'gk 12/13/2005 00:43'!
 A Socket represents a network connection point. Current sockets are designed to support the TCP/IP and UDP protocols. Sockets are the lowest level of networking object in Squeak and are not normally used directly. SocketStream is a higher level object wrapping a Socket in a stream like protocol.
 
 ProtocolClient and subclasses are in turn wrappers around a SocketStream to provide support for specific network protocols such as POP, NNTP, HTTP, and FTP.!
 
-!SocketAddressInformation commentStamp: '<historical>' prior: 0!
+!SocketAddressInformation commentStamp: '<historical>'!
 I represent a local or remote network service.
 
 Instance Variables
@@ -230,7 +230,7 @@ Instance Variables
 	socketType:		<SmallInteger> the type (stream, dgram) of the socket that should be created for communication with the service.
 !
 
-!SocketStream commentStamp: '<historical>' prior: 0!
+!SocketStream commentStamp: '<historical>'!
 SocketStream is a wrapper for class Socket making it easy to write networking code by giving the programmer a stream-like protocol. A Socket is a two way communication link with two logically separate channels - input and output. The Socket class is the lowest level in Squeak for network communication and using it directly can be difficult and bug prone.
 
 A SocketStream can be in binary or ascii mode, ascii is the default which means you are transmitting and receiving Strings. Most Internet protocols are in clear text ascii, like for example HTTP. Another setting is what timeout you want to use - default is the standardTimeout from Socket. More settings can be found in the method category 'configuration'.

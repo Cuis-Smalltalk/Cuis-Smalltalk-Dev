@@ -25,7 +25,7 @@ BrowserWindowState class
 	instanceVariableNames: ''!
 
 
-!MultiBrowserWindow commentStamp: 'jmv 12/6/2024 16:37:14' prior: 0!
+!MultiBrowserWindow commentStamp: 'jmv 12/6/2024 16:37:14'!
 BrowserWindow new openInWorld
 MultiBrowserWindow new openInWorld
 

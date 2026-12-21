@@ -1,6 +1,6 @@
-'From Cuis7.11 [latest update: #8451] on 18 December 2026 at 2:30:26 pm'!
+'From Cuis7.11 [latest update: #8451] on 21 December 2026 at 3:47:17 pm'!
 'Description '!
-!provides: 'SmalltalkLibraries' '1.9.0'!
+!provides: 'SmalltalkLibraries' '1.10.0'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Code Model'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Dynamic Libraries'!
 SystemOrganization addCategory: #SmalltalkLibraries!
@@ -987,6 +987,10 @@ descriptiveString
 featureSpec: aFeatureSpec
 
 	featureSpec := aFeatureSpec.! !
+
+!SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 18/Dec/2026, 5:50:17 pm (UTC)'!
+methodSpecAt: index
+	^methodSpecs at: index! !
 
 !SmalltalkLibrary methodsFor: 'accessing' stamp: 'jmv 2/Dec/2026, 5:17:26 pm (UTC)'!
 sourceCodeBytes

@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8145] on 24 August 2026 at 11:12:19 am'!
 'Description '!
-!provides: 'MorphicTests' '1.0.0'!
+!provides: 'MorphicTests' '1.1.0'!
 SystemOrganization addCategory: #MorphicTests!
 
 
@@ -65,13 +65,13 @@ WorldTest class
 	instanceVariableNames: ''!
 
 
-!AffineTransformationTest commentStamp: '<historical>' prior: 0!
+!AffineTransformationTest commentStamp: '<historical>'!
 Tests for AffineTransformation!
 
-!MorphicLocationTest commentStamp: 'jmv 1/14/2015 14:32' prior: 0!
+!MorphicLocationTest commentStamp: 'jmv 1/14/2015 14:32'!
 Tests for composition of AffineTransformation and MorphicTranslation!
 
-!MorphicTranslationTest commentStamp: '<historical>' prior: 0!
+!MorphicTranslationTest commentStamp: '<historical>'!
 Tests for MorphicTranslation!
 
 !AddMorphTest methodsFor: 'tests - addMorph:' stamp: 'JEC 3/Oct/2025, 6:09:52 pm (UTC)'!

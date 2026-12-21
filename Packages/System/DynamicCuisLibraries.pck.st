@@ -1,6 +1,6 @@
 'From Cuis7.9 [latest update: #8311] on 3 November 2026 at 5:34:01 pm'!
 'Description '!
-!provides: 'DynamicCuisLibraries' '1.38.0'!
+!provides: 'DynamicCuisLibraries' '1.39.0'!
 SystemOrganization addCategory: #'DynamicCuisLibraries-Code Model'!
 SystemOrganization addCategory: #'DynamicCuisLibraries-Dynamic Libraries'!
 SystemOrganization addCategory: #DynamicCuisLibraries!
@@ -67,15 +67,15 @@ DynamicCuisLibrary class
 	instanceVariableNames: ''!
 
 
-!BasicFileServices commentStamp: '<historical>' prior: 0!
+!BasicFileServices commentStamp: '<historical>'!
 This class is only meant to be used by for loading DynamicCuisLibraries. Main reaso is that MinimalImages, don't have the full System-File System and System-Files categories.
 
  This class can't replace any kind of Stream, and can only deal with the whole contents of files at once.!
 
-!CodeElementSpec commentStamp: '<historical>' prior: 0!
+!CodeElementSpec commentStamp: '<historical>'!
 CodeElementSpec is an abstract class that groups classes that represent Smalltalk code. See subclasses for details.!
 
-!ClassSpec commentStamp: '<historical>' prior: 0!
+!ClassSpec commentStamp: '<historical>'!
 A ClassSpec describes a class definition. It includes enough detail for a real class to be created from it. But it is not a class:
 - It can not create instances. You need a real class for that.
 - It is not a global. It is not in the Smalltalk dictionary. It can not name clash.
@@ -85,18 +85,18 @@ A ClassSpec describes a class definition. It includes enough detail for a real c
 
 Note: Does not include any MethodSpec.!
 
-!LiteralVariableSpec commentStamp: '<historical>' prior: 0!
+!LiteralVariableSpec commentStamp: '<historical>'!
 A LiteralVariableSpec represent a Class variable, SharedPool variable or Global variable.
 It is stored in MethodSpec literals, instead of the original Association or ReadOnlyVariableBinding, that could refer to any Global or other object we'd rather not refer to from ClassSpec / MethodSpec.!
 
-!MethodSpec commentStamp: '<historical>' prior: 0!
+!MethodSpec commentStamp: '<historical>'!
 A MethodSpec describes a CompiledMethod. It includes enough detail for a real CompiledMethod to be created from it. But it is not a CompiledMethod:
 - It can't be run. Can't be added to a class.
 - There can be several MethodSpecs for different versions of a method in memory.
 - It is a regular object. Doesn't include any detail specific to Cuis ObjectMemory or VM (Spur). Doesn't refer to globals.
 - It is easy to serialize and deserialize. Nothing special to take care of.!
 
-!DynamicCuisLibrary commentStamp: '<historical>' prior: 0!
+!DynamicCuisLibrary commentStamp: '<historical>'!
 A DynamicCuisLibrary defines a set of classes and methods that can be loaded into a running Cuis image. Its parts, instances of ClassSpec and MethodSpec are not actual Classes and CompiledMethods, but regular objects. Actual Classes and CompiledMethods are created from them at load time.!
 
 !BasicFileServices class methodsFor: 'services' stamp: 'jmv 14/Sep/2023, 1:47:07 pm (UTC)'!

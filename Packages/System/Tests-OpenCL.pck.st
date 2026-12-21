@@ -16,7 +16,7 @@ OpenCLTest class
 	instanceVariableNames: ''!
 
 
-!OpenCLTest commentStamp: '<historical>' prior: 0!
+!OpenCLTest commentStamp: '<historical>'!
 Test and document usage of OpenCL framework.
 
 Things we still need to test:

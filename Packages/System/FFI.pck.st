@@ -138,13 +138,13 @@ ExternalAddress class
 	instanceVariableNames: 'wordSize'!
 
 
-!ExternalObject commentStamp: '<historical>' prior: 0!
+!ExternalObject commentStamp: '<historical>'!
 External objects represent entities that are not part of the Smalltalk universe. They are accessed using a unique handle which is interpreted depending on the actual entity that is represented. 
 
 Instance variables:
 	handle	<ByteArray | ExternalAddress>!
 
-!ExternalFunction commentStamp: '<historical>' prior: 0!
+!ExternalFunction commentStamp: '<historical>'!
 This class represents an external function called from Smalltalk. Instances of ExternalFunction can be created if the address/parameters of the function are known by some other means than loading from a shared library or compiling the appropriate primitive specification.
 
 Instance variables:
@@ -156,7 +156,7 @@ Implementation notes:
 The arguments consist of an array with the first element defining the return type, the remaining arguments defining the parameters of the call.
 !
 
-!ExternalLibraryFunction commentStamp: '<historical>' prior: 0!
+!ExternalLibraryFunction commentStamp: '<historical>'!
 An ExternalLibraryFunction specifies a fully qualified function from an external library.
 
 Instance Variables
@@ -177,12 +177,12 @@ module
 name
 	- name or ordinal of function!
 
-!ExternalLibrary commentStamp: '<historical>' prior: 0!
+!ExternalLibrary commentStamp: '<historical>'!
 An external library bundles calls to functions from the same library. It is provided mainly as convenience since every external function can be fully specified by the name and the module it resides in.
 
 Every external function that is defined in an external library by default will use the library it is defined in. This can always be modified by providing the appropriate module in the specification. !
 
-!ExternalStructure commentStamp: '<historical>' prior: 0!
+!ExternalStructure commentStamp: '<historical>'!
 An ExternalStructure is for representing external data that is
 - either a structure composed of different fields (a struct of C language)
 - or an alias for another type (like a typedef of C language)
@@ -244,7 +244,7 @@ LibraryExample>>initMyStruct: aStructExample name: name color: anInteger
 
 !
 
-!ExternalData commentStamp: '<historical>' prior: 0!
+!ExternalData commentStamp: '<historical>'!
 Instances of ExternalData explicitly describe objects with associated type. They can be used for describing atomic C types like arrays of atomic types (e.g., 'int[]') or pointer to atomic types (e.g., 'int *').
 
 Instance variables:
@@ -254,7 +254,7 @@ The encoding of type is equivalent to that of the basic type in class ExternalTy
 
 !
 
-!ExternalUnion commentStamp: '<historical>' prior: 0!
+!ExternalUnion commentStamp: '<historical>'!
 An ExternalUnion is for representing external data that is a union of possible fields.
 It corresponds to the C type union.
 It reserves enough bytes of data for representing the largest field.
@@ -285,7 +285,7 @@ We see that color and name fields both interpret the same zone of data (starting
 The size of the union can be verified with:
 	UnionExample byteSize = (Smalltalk wordSize max: 4).!
 
-!ExternalVariable commentStamp: 'eem 12/3/2025 18:04' prior: 0!
+!ExternalVariable commentStamp: 'eem 12/3/2025 18:04'!
 An ExternalVariable is a named variable in some module. The classic example is unix's errno, of type int, a.k.a. FFITypeSignedInt32.
 
 Instance Variables
@@ -302,7 +302,7 @@ name
 type
 	- the type of the variable!
 
-!ExternalType commentStamp: 'eem 11/22/2024 09:23' prior: 0!
+!ExternalType commentStamp: 'eem 11/22/2024 09:23'!
 An external type represents the type of external objects.
 
 Instance variables:
@@ -342,7 +342,7 @@ Note that all combinations of the flags FFIFlagPointer, FFIFlagAtomic, and FFIFl
 [Note: Other combinations may be allowed in the future]
 !
 
-!ExternalTypePunctuator commentStamp: 'eem 11/25/2024 13:31:19' prior: 0!
+!ExternalTypePunctuator commentStamp: 'eem 11/25/2024 13:31:19'!
 ExternalTypePuncuator is a general scheme for handling the specific case of a "..." optional/variadic arguments in an ExternalFunciton deifnition. Instances are created from definitions like this potential printf definition.
 
 	printf: format with: arg1 with: arg2
@@ -353,7 +353,7 @@ ExternalTypePuncuator is a general scheme for handling the specific case of a ".
 
 They are laid out like ExternalTypes so they can be parsed by the SqueakFFIPrims plugin when marshalling call-outs. But they do not function like types. See FFIFlagVariadic from FFIConstants.!
 
-!ExternalForm commentStamp: '<historical>' prior: 0!
+!ExternalForm commentStamp: '<historical>'!
 An ExternalForm is a specialized Form whose pixel-data is stored in memory that the user provides a pointer to.  This can simply be memory on the C heap, or (the motivating use-case...) it can be a pointer that is temporarily "mapped" from GPU memory by an API such as OpenCL.
 
 The user is responsible for both releasing the image-memory, as well as destroying the surface handle (perhaps the latter should be handled by automatic finalization).
@@ -370,7 +370,7 @@ form displayAt: 100@500.
 form destroySurface.
 !
 
-!ExternalAddress commentStamp: '<historical>' prior: 0!
+!ExternalAddress commentStamp: '<historical>'!
 An ExternalAddress is an opaque handle to objects outside Smalltalk memory (e.g., a pointer).!
 
 !FFIConstants class methodsFor: 'pool initialization' stamp: 'ar 18/May/2003, 9:54:00 pm (UTC)'!
