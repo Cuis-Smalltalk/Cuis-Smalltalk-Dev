@@ -1,9 +1,10 @@
-'From Cuis7.11 [latest update: #8451] on 21 December 2026 at 3:47:17 pm'!
+'From Cuis7.11 [latest update: #8455] on 22 December 2026 at 4:24:28 pm'!
 'Description '!
-!provides: 'SmalltalkLibraries' '1.10.0'!
+!provides: 'SmalltalkLibraries' '1.11.0'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Code Model'!
 SystemOrganization addCategory: #'SmalltalkLibraries-Dynamic Libraries'!
 SystemOrganization addCategory: #SmalltalkLibraries!
+SystemOrganization addCategory: #'SmalltalkLibraries-Tools-Changes'!
 
 
 !classDefinition: #BasicFileServices category: #SmalltalkLibraries!
@@ -64,6 +65,16 @@ Object subclass: #SmalltalkLibrary
 	category: 'SmalltalkLibraries-Dynamic Libraries'!
 !classDefinition: 'SmalltalkLibrary class' category: #'SmalltalkLibraries-Dynamic Libraries'!
 SmalltalkLibrary class
+	instanceVariableNames: ''!
+
+!classDefinition: #MethodDefFromLibrary category: #'SmalltalkLibraries-Tools-Changes'!
+ChangeListElement subclass: #MethodDefFromLibrary
+	instanceVariableNames: 'classOfMethod selectorOfMethod libraryIndex specIndex sourcePosition'
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'SmalltalkLibraries-Tools-Changes'!
+!classDefinition: 'MethodDefFromLibrary class' category: #'SmalltalkLibraries-Tools-Changes'!
+MethodDefFromLibrary class
 	instanceVariableNames: ''!
 
 
@@ -791,7 +802,7 @@ returnField
 		ifTrue: [self error: 'only meaningful for quick-return']
 		ifFalse: [^ prim - 264]! !
 
-!MethodSpec methodsFor: 'materialization' stamp: 'jmv 18/Dec/2026, 3:52:08 pm (UTC)'!
+!MethodSpec methodsFor: 'materialization' stamp: 'jmv 22/Dec/2026, 6:12:08 pm (UTC)'!
 materializeAndInstallWithLibraryIndex: libraryIndex specIndex: specIndex
 	| oldMethodOrNil theClass method pos |
 	theClass := Smalltalk at: classSpec name.
@@ -812,7 +823,7 @@ materializeAndInstallWithLibraryIndex: libraryIndex specIndex: specIndex
 			classify: selector
 			under: (pos = 0
 				ifFalse: [ #LazyCategorization ]
-				ifTrue: [ #unknown ])].
+				ifTrue: [ #UnknownMethodCategory ])].
 	^method! !
 
 !MethodSpec methodsFor: 'materialization' stamp: 'jmv 4/Dec/2026, 2:24:28 pm (UTC)'!
@@ -1122,7 +1133,7 @@ canBeInstalled
 
 	^true! !
 
-!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 18/Dec/2026, 5:30:08 pm (UTC)'!
+!SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 22/Dec/2026, 6:07:33 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
 installLibrary
 	"Install classes. Merge into existing classes if appropriate.
@@ -1153,7 +1164,9 @@ installLibrary
 			methodSpec materializeAndInstallWithLibraryIndex: nextLibraryIndex specIndex: methodSpecIndex ].
 		
 		"Add to Registry"
-		self class installedLibraries add: self ].! !
+		self class installedLibraries add: self ].
+
+	SystemChangeNotifier uniqueInstance codeInstalled.! !
 
 !SmalltalkLibrary methodsFor: 'installing' stamp: 'jmv 31/Jul/2025, 1:06:32 pm (UTC)'!
 !methodProperties: {#libraryName -> #MinimalKernel09CodeLibraryLoad}!
@@ -1309,3 +1322,42 @@ readFromFileNamed: pathName
 		].
 	
 	^sLibObject! !
+
+!MethodDefFromLibrary methodsFor: 'accessing' stamp: 'jmv 22/Dec/2026, 5:23:37 pm (UTC)'!
+string
+
+	| library sourceCodeBytes |
+	library := SmalltalkLibrary installedLibraries at: libraryIndex.
+	sourceCodeBytes := library sourceCodeBytes.
+	(sourcePosition ~= 0 and: [ sourceCodeBytes notNil ]) ifTrue: [
+		CodeHistory methodPreamblePropertiesAndSource: true
+			from: (Utf8EncodedReadStream on: sourceCodeBytes) at: sourcePosition
+			into: [ :preamble :methodPropertiesString :methodSource |
+					^methodSource ]].
+	^'"No source code"'! !
+
+!MethodDefFromLibrary methodsFor: 'initialization' stamp: 'jmv 18/Dec/2026, 6:01:08 pm (UTC)'!
+classOfMethod: aClass selectorOfMethod: aSymbol libraryIndex: li specIndex: si sourcePosition: sp
+	classOfMethod := aClass.
+	selectorOfMethod := aSymbol.
+	libraryIndex := li.
+	specIndex := si.
+	sourcePosition := sp.! !
+
+!MethodDefFromLibrary methodsFor: 'testing' stamp: 'jmv 21/Dec/2026, 7:55:50 pm (UTC)'!
+isMethodDefinition
+
+	^true! !
+
+!MethodDefFromLibrary methodsFor: 'fileIn/fileOut' stamp: 'jmv 22/Dec/2026, 6:01:52 pm (UTC)'!
+fileIn
+	| library methodSpec newMethod |
+	library := SmalltalkLibrary installedLibraries at: libraryIndex.
+	methodSpec := library methodSpecAt: specIndex.
+	newMethod := methodSpec materializeAndInstallWithLibraryIndex: libraryIndex specIndex: specIndex.
+
+	SystemChangeNotifier uniqueInstance codeInstalled.! !
+
+!MethodDefFromLibrary methodsFor: 'fileIn/fileOut' stamp: 'jmv 22/Dec/2026, 5:19:57 pm (UTC)'!
+fileOutOn: aFileStream
+	"Nothing to do"! !
