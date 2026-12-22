@@ -1,5 +1,5 @@
 #older versions of packages
-*.pck.???.st
+*.pck.*.st
 
 #macOS custom attributes
 .DS_Store
