@@ -1,3 +1,6 @@
+#older versions of packages
+*.pck.???.st
+
 #macOS custom attributes
 .DS_Store
 
