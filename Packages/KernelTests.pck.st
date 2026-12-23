@@ -1,6 +1,6 @@
-'From Cuis7.9 [latest update: #8377] on 17 November 2026 at 10:49:07 am'!
+'From Cuis7.11 [latest update: #8456] on 23 December 2026 at 11:07:39 am'!
 'Description '!
-!provides: 'KernelTests' '1.7.0'!
+!provides: 'KernelTests' '1.8.0'!
 SystemOrganization addCategory: #'KernelTests-Objects'!
 SystemOrganization addCategory: #'KernelTests-Classes'!
 SystemOrganization addCategory: #'KernelTests-Numbers'!
@@ -292,6 +292,16 @@ TestCase subclass: #CompiledMethodTest
 	category: 'KernelTests-Methods'!
 !classDefinition: 'CompiledMethodTest class' category: #'KernelTests-Methods'!
 CompiledMethodTest class
+	instanceVariableNames: ''!
+
+!classDefinition: #ContextTest category: #'KernelTests-Methods'!
+TestCase subclass: #ContextTest
+	instanceVariableNames: ''
+	classVariableNames: ''
+	poolDictionaries: ''
+	category: 'KernelTests-Methods'!
+!classDefinition: 'ContextTest class' category: #'KernelTests-Methods'!
+ContextTest class
 	instanceVariableNames: ''!
 
 !classDefinition: #LiteralRefLocatorTest category: #'KernelTests-Methods'!
@@ -3412,6 +3422,129 @@ test10AccessorDescriptionIsWriteForMethodThatWritesInstanceVariable
 test11AccessorDescriptionIsWriteReadForMethodThatWritesAndReadInstanceVariable
 
 	self assert: 'write/read' equals: (self class>>#iv1ReadWrite accessorDescriptionOf: 'iv1' at: self indexOfIv1)! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:22:17 pm (UTC)'!
+testGenuineSender
+	
+	| ctxt here sender |
+	here := thisContext.
+	sender := here sender.
+	ctxt := here insertSender: (ContextPart contextEnsure: []).
+	ctxt tempAt: 4 put: #guard.
+	ctxt := here insertSender: (ContextPart contextEnsure: []).
+	ctxt tempAt: 4  put: #guard.
+	ctxt := here insertSender: (ContextPart contextEnsure: []).
+	ctxt tempAt: 4  put: #guard.
+	
+	self assert: ctxt equals: here sender.
+	self assert: sender equals: here genuineSender.
+	
+	self assert: here equals: (here genuineCalleeOf: sender).
+	self assert: nil equals: (here genuineCalleeOf: ctxt).
+	
+	thisContext terminateTo: sender  "clean up"! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:36:39 pm (UTC)'!
+testRunUntilErrorOrReturnFrom
+
+	| context process result sender error |
+	process := [6*7] newProcess.
+	[process suspendedContext receiver == self] whileFalse: [process step].
+	context := process suspendedContext.
+	sender := context sender.
+
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: sender equals: context.
+	self assert: nil equals: error.
+	self assert: 42 equals: context top.! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:26:58 pm (UTC)'!
+testRunUntilErrorOrReturnFromError
+
+	| context process result sender error |
+	process := [result := 1 / 0] newProcess.
+	[process suspendedContext receiver == self] whileFalse: [process step].
+	context := process suspendedContext.
+	sender := context sender.
+	
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: (context hasSender: sender).
+	self assert: (ZeroDivide handles: error).
+	
+	process suspendedContext: context.
+	[process suspendedContext sender isNil] whileFalse: [process step].
+	self assert: sender equals: process suspendedContext.
+	self assert: error equals: result.! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:29:24 pm (UTC)'!
+testRunUntilErrorOrReturnFromNonLocalReturn1
+
+	| context process result sender error |
+	process := [[sender := thisContext sender. thisContext return: 42] ensure: []] newProcess.
+	[process suspendedContext selectorToSendOrSelf == #return:] whileFalse: [process step].
+	context := process suspendedContext.
+
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: sender equals: context.
+	self assert: nil equals: error.
+	self assert: 42 equals: context top.! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:30:09 pm (UTC)'!
+testRunUntilErrorOrReturnFromNonLocalReturn2
+
+	| context process result sender error |
+	process := [[sender := thisContext sender. thisContext return: 42] ensure: []] newProcess.
+	[process suspendedContext selector == #return:] whileFalse: [process step].
+	context := process suspendedContext.
+
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: sender equals: context.
+	self assert: nil equals: error.
+	self assert: 42 equals: context top.! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:30:35 pm (UTC)'!
+testRunUntilErrorOrReturnFromNonLocalReturn3
+
+	| context process result sender error |
+	process := [[sender := thisContext sender. thisContext return: 42] ensure: []] newProcess.
+	[process suspendedContext selectorToSendOrSelf == #unwindAndResume:evaluating:] whileFalse: [process step].
+	context := process suspendedContext.
+
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: sender equals: context.
+	self assert: nil equals: error.
+	self assert: 42 equals: context top.! !
+
+!ContextTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 6:31:01 pm (UTC)'!
+testRunUntilErrorOrReturnFromNonLocalReturn4
+
+	| context process result sender error |
+	process := [[sender := thisContext sender. thisContext return: 42] ensure: []] newProcess.
+	[process suspendedContext selector == #unwindAndResume:evaluating:] whileFalse: [process step].
+	context := process suspendedContext.
+
+	result := context runUntilErrorOrReturnFrom: context.
+	context := result first.
+	error := result second.
+	
+	self assert: sender equals: context.
+	self assert: nil equals: error.
+	self assert: 42 equals: context top.! !
 
 !LiteralRefLocatorTest methodsFor: 'tests' stamp: 'eem 24/Jan/2025, 4:31:46 pm (UTC)'!
 testFindLiteralsInBytecode
@@ -12454,6 +12587,75 @@ testAtomicSuspend
 		self shouldnt: [list := p suspendPrimitivelyOrFail] raise: Error ].
 	self assert: list == nil.
 ! !
+
+!ProcessTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 7:12:12 pm (UTC)'!
+testComplete
+
+	1 to: 3 do: [:i | | process z expected result |
+		process := [ z := [:x | [:y |
+					Processor activeProcess suspend.
+					x + y] value: 2
+				] value: 1
+			] newProcess.
+		process priority: Processor activePriority + 1; resume.
+		
+		expected := process suspendedContext stack at: i + 1.
+		result := process
+			complete: (process suspendedContext stack at: i).
+		
+		self assert: expected equals: result.
+		self assert: expected equals: process suspendedContext.
+		
+		process resume.
+		
+		self should: process isTerminated.
+		self assert: 3 equals: z].! !
+
+!ProcessTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 7:15:59 pm (UTC)'!
+testCompleteError
+
+	1 to: 3 do: [:i | | process z result error |
+		process := [ z := [:x | [:y |
+					Processor activeProcess suspend.
+					x / y] value: 0
+				] value: 1
+			] newProcess.
+		process priority: Processor activePriority + 1; resume.
+		
+		result := process
+			complete: (process suspendedContext stack at: i).
+		error := process suspendedContext top.
+		
+		self assert: process suspendedContext equals: result.
+		self assert: (error isKindOf: ZeroDivide).
+		
+		process resume.
+		
+		self should: process isTerminated.
+		self assert: error equals: z].! !
+
+!ProcessTest methodsFor: 'tests' stamp: 'jar 29/Nov/2026, 7:30:28 pm (UTC)'!
+testCompleteReturn
+
+	1 to: 3 do: [:i | | process z expected result here |
+		process := [ z := [:x | here := thisContext. [:y |
+					Processor activeProcess suspend.
+					here return: x + y] value: 2
+				] value: 1
+			] newProcess.
+		process priority: Processor activePriority + 1; resume.
+		
+		expected := process suspendedContext stack at: (3 max: i + 1).
+		result := process
+			complete: (process suspendedContext stack at: i).
+		
+		self assert: expected equals: result.
+		self assert: expected equals: process suspendedContext.
+		
+		process resume.
+		
+		self should: process isTerminated.
+		self assert: 3 equals: z].! !
 
 !ProcessTest methodsFor: 'tests' stamp: 'jar 21/Jan/2023, 8:35:35 pm (UTC)'!
 testIsTerminated
